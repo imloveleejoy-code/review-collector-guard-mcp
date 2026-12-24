@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.imloveleejoy-code/review-collector-guard",
+  "title": "Review Collector Guard",
+  "description": "Deterministic review-request compliance: RC-001..RC-016 matrix gate, legal sequence planner, EN/KO templates, send-time score.",
+  "version": "1.0.0",
+  "websiteUrl": "https://imloveleejoy-code.github.io/joyleestudio-tools/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://review-collector-guard-mcp.onrender.com/mcp"
+    }
+  ]
+}

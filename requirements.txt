@@ -1,0 +1,5 @@
+# review-collector-guard-mcp — no third-party dependencies.
+# engine.py, tools.py and server.py use the Python 3.12 standard library only
+# (http.server, json, re, hashlib, decimal, datetime, zoneinfo, pathlib, ...).
+# This file is intentionally dependency-free so the image stays tiny and hosting stays $0
+# on Render Free / MCPize / any free container host.

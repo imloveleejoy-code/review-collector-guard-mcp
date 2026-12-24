@@ -1,0 +1,84 @@
+{
+  "name": "review-collector",
+  "version": "1.0.0",
+  "agent_v": "1.1",
+  "description": "Deterministic rule-based review-request compliance for local businesses and AI agents: a 16-rule compliance gate (RC-001..RC-016) over a 4-mode x 5-channel matrix, a legal multi-touch sequence planner, an industry x channel EN/KO template library, and a happy-moment send-time scorer with quiet-hours (20:00-09:00) and 30-day frequency-cap (4) checks. Not legal advice.",
+  "transport": "streamable-http",
+  "endpoint": "/mcp",
+  "auth": "none",
+  "cors": true,
+  "tools": [
+    {
+      "name": "check_incentive_compliance",
+      "title": "Check Incentive Compliance (RC-001..RC-016 Matrix Gate)",
+      "description": "Compliance gate for a review-reward message before it is sent — the 16-rule firewall (RC-001..RC-016) for local businesses and AI agents. It evaluates (1) platform x incentive mode across the 4 modes (none, thank_you_unconditional, neutral_store_discount, neutral_photo_reward) x 5 channels (own_site, google, yelp, amazon, shop_app) matrix — incentives are auto-locked on Google/Yelp/Amazon/Shop app and Yelp review requests are blocked; (2) sentiment-conditioned rewards (5-star / positive / rating_dependent, RC-001) and implied positive wording ('loved it', '만족하셨다면', RC-002); (3) missing disclosure badge (RC-003, cannot be disabled) and Korean economic-disclosure (RC-013, KR); (4) selective solicitation / review gating (RC-005), survey gates (RC-011); (5) reward for editing/removing a review (RC-006), fake/guaranteed reviews (RC-007), discouraging negative reviews (RC-008), unconditional coupon bundled with a review request (RC-009), in-store pressure or specific content requests (RC-010), undisclosed insiders (RC-012); (6) quiet hours 20:00-09:00 (RC-014, info), 30-day cap of 4 requests (RC-015, info) and missing opt-out (RC-016). Verdict: block | needs_fix | unverified | allow_with_disclosure | allow, with violations, a safe rewrite and the required badge text in EN/KO. When to call: 'is this review request legal?', '5점 주시면 10% 할인해도 되나?', 'can I offer a discount for Google reviews?', 'does this SMS need an unsubscribe line?', 'is my thank-you coupon combined with a review ask?' When NOT to call: timing score -> score_send_timing; a full sequence -> plan_review_sequence; copy-paste templates -> get_legal_templates. Args: platform (own_site|google|yelp|amazon|shop_app); target (own_store_review|google_review|yelp_review|amazon_review|shop_app_review); incentive {mode, percent 0-50, condition, all_buyers, unconditional, rating_dependent}; message {channel: email|sms|widget|display, locale: en|ko, text, opt_out_included?}; optional jurisdiction (US|KR), rating_condition, disclosure {badge_required, badge_included, badge_text}, audience {segment}, insider {relationship, disclosed}, delivery {send_hour_local, quiet_hours, requests_30d}. Returns: verdict, verdict_group, compliant, input_summary (text length + sha256 prefix only), violations[{id, code, severity, detail, basis, source_urls, summary_en, summary_ko}], warnings, unverified, required_badge_text{en, ko}, request_footer_text, badge_required, badge_included, badge_satisfied, locked_options, checks, safe_rewrite{based_on, en, ko}, summary, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash. Deterministic, read-only, idempotent, Python stdlib only, no LLM, no network; the first 3 tool calls per client key per UTC day are free and there are no paid plans.",
+      "annotations": {
+        "title": "Check Incentive Compliance (RC-001..RC-016 Matrix Gate)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "plan_review_sequence",
+      "title": "Plan Review Sequence (Legal Multi-Touch Timeline + Channel Reward Locks)",
+      "description": "Plan a legal multi-touch review request sequence from one order or visit event — the sequencing tool for local businesses and AI agents. It picks the deterministic first-request delay for the event x category (restaurant visit +45 min, service/home service +2 h, digital fulfillment +1 h, retail delivery +12 h, beauty +48 h, apparel +72 h, ticket resolved +24 h), moves the send into the customer's local 10:00-19:30 window outside quiet hours (default 20:00-09:00), adds up to 3 reminders (T+24h, T+72h, T+7d) trimmed to the 30-day cap of 4 review-related messages, and applies channel reward locks automatically: own_site allows rating-independent neutral_store_discount / neutral_photo_reward with a mandatory disclosure badge; Google and Shop app stay neutral with no reward (locked_reasons PLATFORM_PROHIBITS_INCENTIVE / SHOP_APP_INCENTIVE_PROHIBITED; a thank_you_unconditional coupon is only a separate message); Yelp returns eligible=false with track yelp_listen_only (review requests prohibited); Amazon returns eligible=false with track amazon_listen_only. Returns returned/refund_pending/dispute_open/canceled orders, already-reviewed customers, opt-outs, order_paid and the frequency cap as ineligible with bilingual reasons. When to call: '주문 배송 완료됐어 — 리뷰 요청 시퀀스 짜줘', 'plan review reminders after a visit', '사진 후기 10% 리워드 시퀀스', 'when should I send the review request?', 'Google 리뷰 링크 보낼 일정'. When NOT to call: checking one message's wording -> check_incentive_compliance; just a send-time score -> score_send_timing; copy-paste templates -> get_legal_templates. Args: channel (own_site|google|yelp|amazon|shop_app); event (order_paid|order_fulfilled|order_delivered|visit_completed|service_completed|ticket_resolved); occurred_at (ISO-8601 with UTC offset); timezone (IANA); optional locale (en|ko), category (restaurant|retail|apparel|beauty|service|home_services|digital; aliases cafe/salon/ecommerce/local_service), order_amount_usd, incentive_mode (none|thank_you_unconditional|neutral_store_discount|neutral_photo_reward; aliases next_order_pct, photo_reward_pct), incentive_pct (0-50), customer {consent_transactional, consent_sms, opted_out, has_email, has_phone}, order_state, has_reviewed, max_reminders (0-3), prior_requests_30d, quiet_hours {start, end}, intake_url (never echoed raw). Returns: plan{eligible, track, locked_reasons, ineligible_reasons, incentive_mode_effective, incentive_pct, steps[{step, kind, channel, send_at, offset_hours?, template_id, badge_required}], stop_rules}, compliance{badge_required, rating_independent, badge_text{en, ko}, request_footer, opt_out_required, opt_out_hint}, separate_message, timing{score, band, best_send_at, reason_codes, hold, explain}, warnings, summary, input_summary, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash. Deterministic, read-only, idempotent, Python stdlib only, no LLM, no network; the first 3 tool calls per client key per UTC day are free and there are no paid plans.",
+      "annotations": {
+        "title": "Plan Review Sequence (Legal Multi-Touch Timeline + Channel Reward Locks)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_legal_templates",
+      "title": "Get Legal Templates (Industry x Channel x EN/KO Copy + Disclosure Badge)",
+      "description": "Get copy-paste legal review-request templates for one industry x channel x locale — the template library for local businesses and AI agents. Industries: cafe (also restaurant/coffee), local_service (home/trade services), ecommerce (online store), salon (beauty), digital (download/software). Channels: own_site (DTC reviews — neutral, rating-independent next-order discount, or rating-independent photo reward), google (neutral wording only, no incentive, same request to every customer), shop_app (neutral only), yelp (review requests prohibited — returns a do-not-send notice plus a public-reply template), amazon (no tool-sent campaigns — returns a do-not-send notice). Every template is returned in both EN and KO with placeholders ({first_name}, {store}, {owner_name}, {intake_url}, {google_review_link}, {shop_review_url}, {business_contact}, {pct}), a mandatory disclosure badge (badge_text en/ko) for reward modes, notes, do-not-say examples, required disclosures and source basis. Every generated copy passes the RC-001..RC-016 engine. When to call: '카페 Google 리뷰 요청 문구 만들어줘', 'photo review reward template in Korean', '사진 후기 10% 리워드 문구 합법적으로 써줘', 'Yelp에서 뭐라고 보내?', 'thank-you coupon message without asking for a review'. When NOT to call: checking a message you already wrote -> check_incentive_compliance; a timed sequence -> plan_review_sequence; timing -> score_send_timing. Args: industry (cafe|local_service|ecommerce|salon|digital); optional channel (own_site default|google|yelp|amazon|shop_app), locale (en|ko), incentive_mode (none default|neutral_store_discount|neutral_photo_reward|thank_you_unconditional), percent (0-50, default 10). Returns: industry_label, channel_label, sequence_category, default_event, review_requests_allowed, incentive_mode_requested, incentive_mode_effective, incentive_locked, locked_reasons, badge_required, badge_text{en, ko}, request_footer, templates[{id, kind, label{en, ko}, sendable, en, ko, notes{en, ko}, badge_text}], do_not_say, required_disclosures, compliance_notes, placeholders, source_basis, summary, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash. Deterministic, read-only, idempotent, Python stdlib only, no LLM, no network; the first 3 tool calls per client key per UTC day are free and there are no paid plans.",
+      "annotations": {
+        "title": "Get Legal Templates (Industry x Channel x EN/KO Copy + Disclosure Badge)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "score_send_timing",
+      "title": "Score Send Timing (Quiet Hours 20:00-09:00, 10:00-19:30 Window, 30-Day Cap 4)",
+      "description": "Score the best send time for a review request — the 'happy moment' timing tool for local businesses and AI agents. From the event time, IANA timezone, category and quiet hours it applies the deterministic base delay table (restaurant visit +45 min, service/home service +2 h, digital fulfillment +1 h, retail delivery +12 h, beauty +48 h, apparel +72 h, ticket resolved +24 h), keeps the send inside the customer's local 10:00-19:30 window outside quiet hours (default 20:00-09:00 — the TCPA/UX check; raw sends that fall in quiet hours move to the next local 10:00 window) and checks the 30-day 4-message frequency cap (request_count_30d >= 4 -> hold). Channel: email (default), sms (adds a TCPA-consent warning) or qr (offline card — quiet hours do not apply). Returns score 0-100, band hot (85-100) / good (60-84) / wait (35-59) / hold (0-34), best_send_at, candidates, reason_codes, hold, checks and a localized explain. When to call: '식당 방문 45분 뒤가 좋을까?', 'best time to send review request after delivery?', 'is 8pm too late for a review SMS?', '30일 안에 리뷰 문자 4건 넘었나?'. When NOT to call: checking message wording -> check_incentive_compliance; a full sequence -> plan_review_sequence; templates -> get_legal_templates. Args: event (visit_completed|order_delivered|order_fulfilled|service_completed|ticket_resolved; order_paid is a hold); occurred_at (ISO-8601 with UTC offset); timezone (IANA); category (restaurant|retail|apparel|beauty|service|home_services|digital); optional channel (email|sms|qr), quiet_hours {start, end}, prior_opens (int), request_count_30d (int), locale (en|ko). Returns: event, category, channel, timezone, locale, occurred_at_local, base_delay_minutes, raw_send_at, best_send_at, candidates, score, band, reason_codes, hold, explain, checks, quiet_hours, frequency, warnings, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash. Deterministic, read-only, idempotent, Python stdlib only, no LLM, no network; the first 3 tool calls per client key per UTC day are free and there are no paid plans.",
+      "annotations": {
+        "title": "Score Send Timing (Quiet Hours 20:00-09:00, 10:00-19:30 Window, 30-Day Cap 4)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "discovery": {
+    "llms_txt": "/llms.txt",
+    "server_card": "/.well-known/mcp/server-card.json"
+  },
+  "free_plan": {
+    "free_calls_per_day": 3,
+    "reset": "UTC midnight",
+    "auth": "none",
+    "api_key_required": false,
+    "client_key": "X-Client-Key header, else first X-Forwarded-For IP, else socket IP",
+    "upgrade_mode": "off",
+    "paid_plans": false,
+    "checkout_links": false,
+    "note": "First 3 tool call(s) per client key per UTC day are free; no auth, no API key, no billing. This server is free — there are no paid plans or checkout links."
+  },
+  "rate_limit": {
+    "enabled": true,
+    "max_calls": 60,
+    "window_seconds": 60.0,
+    "applies_to": "POST /mcp tools/call only"
+  },
+  "links": {
+    "tool_hub": "https://imloveleejoy-code.github.io/joyleestudio-tools/"
+  }
+}

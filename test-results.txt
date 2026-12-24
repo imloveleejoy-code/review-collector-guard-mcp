@@ -1,0 +1,15 @@
+Review Collector Guard MCP — test results (2026-12-24 22:29 UTC)
+
+== python3 -m unittest tests.test_server -v ==
+test_write_static_files (tests.test_server.TestStaticFiles.test_write_static_files) ... ok
+
+----------------------------------------------------------------------
+Ran 165 tests in 2.734s
+
+OK
+
+== python3 -m unittest projects/review-collector/test_engine.py (original engine, read-only) ==
+----------------------------------------------------------------------
+Ran 171 tests in 0.044s
+
+OK

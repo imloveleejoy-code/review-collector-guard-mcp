@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+tests/
+examples/
+test-results.txt
+README.md
+SEO_METADATA.md
+DEPLOY_READY.md
+DEPLOY_STATUS.md
+server.json
+llms.txt
+server-card.json
+.git/

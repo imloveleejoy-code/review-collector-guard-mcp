@@ -1,0 +1,52 @@
+# Review Collector Guard MCP (review-collector)
+
+Deterministic rule-based compliance for review requests and review incentives — for local businesses and AI agents: a 16-rule compliance gate (RC-001..RC-016) over a 4-mode x 5-channel matrix, a legal multi-touch sequence planner, an industry x channel EN/KO template library, and a "happy moment" send-time scorer with quiet-hours (20:00-09:00) and 30-day frequency-cap (4) checks. Python stdlib only; no LLM, no external API calls, no network. Rule-based reference only — not legal advice.
+
+## Endpoint
+- MCP (Streamable HTTP, JSON-RPC 2.0): POST /mcp
+- Health: GET /health
+- Server card: GET /.well-known/mcp/server-card.json
+- Transport: streamable-http (stateless), CORS enabled (browser ping works)
+- Auth: none — free 3 tool calls per client key per UTC day (client key = X-Client-Key header, else first X-Forwarded-For IP, else socket IP); no paid plans, no checkout links (UPGRADE_MODE=off)
+
+## Tools
+
+### check_incentive_compliance — Compliance Gate (RC-001..RC-016)
+Arguments: platform (own_site|google|yelp|amazon|shop_app); target (own_store_review|google_review|yelp_review|amazon_review|shop_app_review); incentive {mode: none|thank_you_unconditional|neutral_store_discount|neutral_photo_reward (aliases next_order_pct, photo_reward_pct), percent 0-50 (default 10), condition: none|review|photo, all_buyers?, unconditional?, rating_dependent?}; message {channel: email|sms|widget|display (default email), locale: en|ko (default en), text (1-20,000 chars, never echoed back), opt_out_included?}; optional jurisdiction (US default|KR), rating_condition (null|positive|negative|five_star — any non-null is blocked), disclosure {badge_required, badge_included, badge_text}, audience {segment: all_customers|positive_only|satisfied_only|happy_only|negative_excluded|survey_pass_only|unknown}, insider {relationship, disclosed}, delivery {send_hour_local 0-23 or "HH:MM", quiet_hours {start, end}, requests_30d}.
+Matrix (4 modes x 5 channels): own_site allows none / thank_you_unconditional (separate) / neutral_store_discount + badge / neutral_photo_reward + badge; google allows none (all customers, neutral) and thank_you_unconditional only as a separate message, all paid incentive modes are LOCKED (RC-004); yelp forbids review requests entirely; amazon is conditional on Amazon's own request feature and this tool does not run campaigns; shop_app is neutral-only and locks incentives.
+Rules: RC-001 sentiment/rating-conditioned incentive (block); RC-002 implied positive wording (block); RC-003 missing disclosure badge (block, cannot be disabled); RC-004 platform prohibits incentive (block); RC-005 selective solicitation / gating (block); RC-006 reward for edit/removal (block); RC-007 fake/guaranteed review (block); RC-008 negative discouraging (block); RC-009 unconditional coupon bundled with review request (warn); RC-010 in-store pressure / specific content (warn); RC-011 survey gate (block); RC-012 undisclosed insider (block); RC-013 Korean economic disclosure (block, KR); RC-014 quiet hours 20:00-09:00 (info); RC-015 >4 requests in 30 days (info); RC-016 missing opt-out (warn).
+Verdicts: block | needs_fix | unverified | allow_with_disclosure | allow. verdict_group: pass | needs_fix | unverified | blocked.
+Returns: verdict, verdict_group, compliant, input_summary (text length + sha256 prefix only), violations[{id, code, severity, detail, basis, source_urls, summary_en, summary_ko}], warnings, unverified, required_badge_text{en, ko}, request_footer_text{en, ko}, badge_required, badge_included, badge_satisfied, locked_options, checks, safe_rewrite{based_on, en, ko}, summary, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash.
+
+### plan_review_sequence — Legal Multi-Touch Sequence Planner
+Arguments: channel (own_site|google|yelp|amazon|shop_app); event (order_paid|order_fulfilled|order_delivered|visit_completed|service_completed|ticket_resolved); occurred_at (ISO-8601 with UTC offset); timezone (IANA); optional locale (en|ko), category (restaurant|retail|apparel|beauty|service|home_services|digital; aliases cafe, salon, ecommerce, local_service), order_amount_usd, incentive_mode (none|thank_you_unconditional|neutral_store_discount|neutral_photo_reward; aliases next_order_pct, photo_reward_pct), incentive_pct (0-50), customer {consent_transactional, consent_sms, opted_out, has_email, has_phone}, order_state (delivered|in_transit|returned|refund_pending|dispute_open|canceled), has_reviewed, max_reminders (0-3, default 3), prior_requests_30d, quiet_hours {start, end} (default 20:00-09:00), intake_url (never echoed raw).
+Delay table: visit_completed + restaurant +45 min; service_completed service/home_services +2 h; order_fulfilled digital +1 h; order_delivered retail +12 h, beauty +48 h, apparel +72 h; ticket_resolved +24 h. Send window: local 10:00-19:30; outside it or inside quiet hours -> next local 10:00. Reminders: T+24h, T+72h, T+7d; total review-related messages stay within 4 per 30 days.
+Channel locks: google -> track google_neutral, incentive_mode_effective "none", locked_reasons ["PLATFORM_PROHIBITS_INCENTIVE"]; shop_app -> track shop_app_neutral, locked_reasons ["SHOP_APP_INCENTIVE_PROHIBITED"]; yelp -> eligible=false, track yelp_listen_only (YELP_REQUEST_PROHIBITED); amazon -> eligible=false, track amazon_listen_only (AMAZON_TOOL_CAMPAIGN_NOT_PROVIDED); own_site -> own_store_incentivized (neutral_store_discount / neutral_photo_reward + badge) or own_store_neutral. Ineligible: returned/refund_pending/dispute_open/canceled order, in_transit delivery event, already reviewed, opted out, no contact consent, order_paid, 4+ requests in 30 days.
+Returns: plan{eligible, track, locked_reasons, ineligible_reasons, incentive_mode_effective, incentive_pct, steps[{step, kind, channel, send_at, offset_hours?, template_id, badge_required}], stop_rules}, compliance{badge_required, rating_independent, badge_text{en, ko}, request_footer{en, ko}, opt_out_required, opt_out_hint}, separate_message (thank_you_unconditional as its own message), timing{score, band, best_send_at, reason_codes, hold, explain}, warnings, summary, input_summary, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash.
+
+### get_legal_templates — Industry x Channel x EN/KO Template Library
+Arguments: industry (cafe|local_service|ecommerce|salon|digital); optional channel (own_site default|google|yelp|amazon|shop_app), locale (en|ko), incentive_mode (none default|neutral_store_discount|neutral_photo_reward|thank_you_unconditional), percent (0-50, default 10).
+Returns both EN and KO copy with placeholders {first_name}, {store}, {owner_name}, {intake_url}, {google_review_link}, {shop_review_url}, {business_contact}, {pct}.
+Template kinds: first_request, reminder_1 (T+24h), reminder_2 (T+72h), reminder_3 (T+7d), widget_card (15-second review card), thank_you_separate (unconditional coupon — separate message, no review mention), owner_message (2 sentences), blocked_notice (yelp/amazon), public_reply (yelp reply only).
+Rules: own_site reward modes include the mandatory disclosure badge text + opt-out; google/shop_app stay neutral with no reward (incentive_locked); yelp/amazon return review_requests_allowed=false. Every request/reminder/thank-you template passes the RC-001..RC-016 engine.
+Returns: template_version, locale, industry_label, channel_label, sequence_category, default_event, review_requests_allowed, incentive_mode_requested, incentive_mode_effective, incentive_percent, incentive_locked, locked_reasons, badge_required, badge_text{en, ko}, request_footer{en, ko}, templates[{id, kind, label{en, ko}, sendable, en, ko, notes{en, ko}, badge_text}], do_not_say, required_disclosures, compliance_notes, placeholders, source_basis, summary, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash.
+
+### score_send_timing — Happy-Moment Send-Time Score
+Arguments: event (visit_completed|order_delivered|order_fulfilled|service_completed|ticket_resolved; order_paid -> hold); occurred_at (ISO-8601 with UTC offset); timezone (IANA); category (restaurant|retail|apparel|beauty|service|home_services|digital); optional channel (email default|sms|qr), quiet_hours {start, end} (default 20:00-09:00), prior_opens (int), request_count_30d (int), locale (en|ko).
+Scoring: base 55 + 25 inside the local 10:00-19:30 window (+8 in the 17:00-19:30 evening peak) or +10 after shifting out of quiet hours/outside the window + 6 when the 30-day frequency cap has room; -3 for 1-2 prior opens, -10 for 3+ prior opens. Holds: order_paid (ORDER_PAID_NOT_A_REVIEW_MOMENT) and 4+ requests in 30 days (FREQUENCY_CAP_REACHED). Bands: hot 85-100, good 60-84, wait 35-59, hold 0-34. QR cards skip quiet hours (QR_NO_SEND_TIME_CONSTRAINT). SMS adds a TCPA consent warning.
+Returns: event, category, channel, timezone, locale, occurred_at_local, base_delay_minutes, raw_send_at, best_send_at, candidates, score, band, reason_codes, hold, explain, checks[QUIET_HOURS_OK, SEND_WINDOW_OK, FREQUENCY_CAP_OK, PRIOR_OPENS_OK], quiet_hours, frequency, warnings, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash.
+
+## Common conventions
+- locale: "en" | "ko" — summaries and explanations (codes and rule ids stay English). "lang" is accepted as an alias.
+- occurred_at must be ISO-8601 with a UTC offset (e.g. 2026-12-23T16:45:00-10:00 or ...Z); naive datetimes are rejected (invalid_datetime).
+- Message text and intake URLs are never echoed back: input_summary carries length + sha256 prefix only.
+- Every receipt: status, tool, service, service_version, rules_version, legal_disclaimer{en, ko}, honest_limits{en, ko}, receipt_hash (sha256, identical for identical input).
+- Errors: status="error", error{code, message, field?, details?}, isError=true.
+
+## Free plan (no auth, no API key, no billing)
+- Free quota: 3 tool calls per client key per UTC day (client key = X-Client-Key header, else first X-Forwarded-For IP, else socket IP). Quota exceeded -> HTTP 429, JSON-RPC error code -32030, data.code "free_quota_exceeded" with resets_at and retry_after_seconds.
+- upgrade_mode: "off" — there are no paid plans, checkout links or payment buttons.
+- Rate limit: tools/call 60 calls per 60s per client IP (HTTP 429, JSON-RPC error code -32029). initialize, tools/list, /health, /llms.txt and the server card are never rate limited.
+
+## Links
+- MCPlix Tool Hub: https://imloveleejoy-code.github.io/joyleestudio-tools/
