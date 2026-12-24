@@ -1,0 +1,135 @@
+{
+  "status": "ok",
+  "tool": "plan_review_sequence",
+  "service": "review-collector",
+  "service_version": "1.0.0",
+  "rules_version": "1.0.0",
+  "legal_disclaimer": {
+    "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+    "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+  },
+  "honest_limits": {
+    "en": "Deterministic schedule computed from the event time, timezone, category and channel rules you supply — not legal advice. The plan assumes consent flags are accurate and that no stop condition has occurred (opt-out, refund, dispute, already reviewed). Re-check state before every send; actual email/SMS delivery, opt-out handling and platform compliance stay with your system.",
+    "ko": "입력한 이벤트 시각·타임존·업종·채널 규칙으로 계산한 결정적 일정일 뿐 법률 자문이 아닙니다. 동의 플래그가 정확하고 중단 사유(수신거부·환불·분쟁·이미 작성)가 없다고 가정합니다. 실제 발송 전 상태를 다시 확인하세요. 이메일·문자 발송, 수신거부 처리, 플랫폼 준수는 이용하는 시스템의 몫입니다."
+  },
+  "locale": "en",
+  "plan": {
+    "eligible": true,
+    "track": "google_neutral",
+    "locked_reasons": [
+      "PLATFORM_PROHIBITS_INCENTIVE"
+    ],
+    "ineligible_reasons": [],
+    "incentive_mode_effective": "none",
+    "incentive_pct": null,
+    "steps": [
+      {
+        "step": 1,
+        "kind": "request",
+        "channel": "email",
+        "send_at": "2026-12-22T17:30:00-10:00",
+        "template_id": "google_neutral_request_en_v1",
+        "badge_required": false
+      },
+      {
+        "step": 2,
+        "kind": "reminder",
+        "channel": "email",
+        "send_at": "2026-12-23T17:30:00-10:00",
+        "offset_hours": 24,
+        "template_id": "google_neutral_reminder1_en_v1",
+        "badge_required": false
+      },
+      {
+        "step": 3,
+        "kind": "reminder",
+        "channel": "email",
+        "send_at": "2026-12-25T17:30:00-10:00",
+        "offset_hours": 72,
+        "template_id": "google_neutral_reminder2_en_v1",
+        "badge_required": false
+      },
+      {
+        "step": 4,
+        "kind": "reminder",
+        "channel": "email",
+        "send_at": "2026-12-29T17:30:00-10:00",
+        "offset_hours": 168,
+        "template_id": "google_neutral_reminder3_en_v1",
+        "badge_required": false
+      }
+    ],
+    "stop_rules": [
+      "opt_out",
+      "already_reviewed",
+      "returned_refunded",
+      "dispute_open",
+      "order_canceled",
+      "hard_bounce",
+      "consent_revoked"
+    ]
+  },
+  "compliance": {
+    "badge_required": false,
+    "rating_independent": true,
+    "badge_text": null,
+    "request_footer": null,
+    "opt_out_required": true,
+    "opt_out_hint": {
+      "en": "Include an unsubscribe link ('Unsubscribe') in every email (CAN-SPAM).",
+      "ko": "모든 이메일에 수신거부 링크('수신거부')를 넣으세요(CAN-SPAM)."
+    }
+  },
+  "separate_message": null,
+  "timing": {
+    "score": 94,
+    "band": "hot",
+    "best_send_at": "2026-12-22T17:30:00-10:00",
+    "reason_codes": [
+      "BASE_DELAY_45M",
+      "WITHIN_SEND_WINDOW",
+      "WITHIN_EVENING_WINDOW",
+      "NO_FREQUENCY_CAP"
+    ],
+    "hold": null,
+    "explain": "Restaurant/cafe: 45 min after visit → 2026-12-22 17:30 (Pacific/Honolulu) is inside the local 10:00–19:30 window (evening peak)."
+  },
+  "warnings": [
+    {
+      "code": "CUSTOMER_DEFAULTS_ASSUMED",
+      "en": "customer was not supplied — assumed email is available with transactional consent (pass customer flags to override).",
+      "ko": "customer가 없어 이메일 주소와 거래성 동의가 있다고 가정했습니다(플래그를 넘기면 바뀝니다)."
+    },
+    {
+      "code": "INCENTIVE_LOCKED",
+      "en": "The requested incentive is locked on this channel — the sequence uses neutral, no-incentive wording instead.",
+      "ko": "이 채널에서는 요청한 보상이 자동 잠금됩니다 — 보상 없는 중립 문구로 시퀀스를 구성했습니다."
+    },
+    {
+      "code": "EMAIL_OPT_OUT_REQUIRED",
+      "en": "Include an unsubscribe link in every email (CAN-SPAM).",
+      "ko": "모든 이메일에 수신거부 링크를 넣으세요(CAN-SPAM)."
+    }
+  ],
+  "summary": "google_neutral · none · 4 step(s) (request 1 + reminder 3) · first send 2026-12-22T17:30:00-10:00",
+  "input_summary": {
+    "channel": "google",
+    "event": "visit_completed",
+    "occurred_at_local": "2026-12-22T16:45:00-10:00",
+    "timezone": "Pacific/Honolulu",
+    "category": "restaurant",
+    "order_state": "delivered",
+    "order_amount_usd": 0.0,
+    "has_reviewed": false,
+    "max_reminders": 3,
+    "prior_requests_30d": 0,
+    "incentive_mode_requested": "neutral_photo_reward",
+    "incentive_mode_effective": "none",
+    "incentive_pct": "10",
+    "delivery_channel": "email",
+    "customer_flags_supplied": false,
+    "intake_url_chars": 0,
+    "intake_url_sha256_prefix": null
+  },
+  "receipt_hash": "ae16b88e3b25548579ee7d187d2c648f673bc15767a8818a5a576539a3692f56"
+}

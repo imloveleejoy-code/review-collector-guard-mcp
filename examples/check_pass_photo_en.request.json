@@ -1,0 +1,19 @@
+{
+  "platform": "own_site",
+  "target": "own_store_review",
+  "jurisdiction": "US",
+  "incentive": {
+    "mode": "neutral_photo_reward",
+    "percent": 10,
+    "condition": "photo"
+  },
+  "message": {
+    "channel": "email",
+    "locale": "en",
+    "text": "Hi Jane, thanks for your order from Acme — we appreciate you. If you have a minute, share an honest review — any rating is welcome. Add one photo and we'll send 10% of this order back as a thank-you. You'll receive a 10% reward for sharing an honest photo review — any star rating counts. · Unsubscribe"
+  },
+  "disclosure": {
+    "badge_required": true,
+    "badge_included": true
+  }
+}

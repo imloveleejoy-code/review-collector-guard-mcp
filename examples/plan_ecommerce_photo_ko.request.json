@@ -1,0 +1,11 @@
+{
+  "channel": "own_site",
+  "event": "order_delivered",
+  "occurred_at": "2026-12-22T18:30:00-10:00",
+  "timezone": "Pacific/Honolulu",
+  "locale": "ko",
+  "category": "ecommerce",
+  "incentive_mode": "photo_reward_pct",
+  "incentive_pct": 10,
+  "order_state": "delivered"
+}

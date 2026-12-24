@@ -1,0 +1,181 @@
+{
+  "status": "ok",
+  "tool": "check_incentive_compliance",
+  "service": "review-collector",
+  "service_version": "1.0.0",
+  "rules_version": "1.0.0",
+  "legal_disclaimer": {
+    "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+    "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+  },
+  "honest_limits": {
+    "en": "Rule-based flags on the platform, incentive, wording and channel you supply — not legal advice and not a platform ruling. Missing facts (audience, all_buyers, insider relationship) stay 'unverified' instead of being assumed. Check current FTC/state law and platform policies before sending.",
+    "ko": "입력한 플랫폼·보상·문구·채널에 대한 규칙 기반 판정일 뿐 법률 자문이나 플랫폼의 공식 판정이 아닙니다. 확인되지 않은 사실(대상 고객, 전 구매자 여부, 관계)은 추정하지 않고 unverified로 남깁니다. 발송 전 최신 FTC·주 법령과 플랫폼 정책을 확인하세요."
+  },
+  "verdict": "block",
+  "verdict_group": "blocked",
+  "compliant": false,
+  "input_summary": {
+    "platform": "own_site",
+    "target": "own_store_review",
+    "jurisdiction": "US",
+    "locale": "ko",
+    "message_channel": "email",
+    "incentive_mode": "neutral_store_discount",
+    "incentive_percent": "10",
+    "incentive_condition": "review",
+    "matrix_decision": "allow",
+    "message_text_length": 32,
+    "message_text_sha256_prefix": "dc542aeae95b"
+  },
+  "violations": [
+    {
+      "id": "RC-001",
+      "code": "SENTIMENT_CONDITIONED_INCENTIVE",
+      "severity": "block",
+      "level": "high",
+      "detail": "STAR_CONDITION_IN_TEXT",
+      "basis": "16 CFR 465.4 — Buying positive or negative consumer reviews",
+      "source_ids": [
+        "S4",
+        "S6",
+        "S10"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/section-465.4",
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en"
+      ],
+      "summary_en": "The message asks for a specific star rating together with a reward.",
+      "summary_ko": "메시지가 보상과 함께 특정 별점(예: 5점)을 요구합니다."
+    },
+    {
+      "id": "RC-002",
+      "code": "IMPLIED_POSITIVE_WORDING",
+      "severity": "block",
+      "level": "high",
+      "detail": "IMPLIED_POSITIVE_PHRASE",
+      "basis": "16 CFR 465.4; FTC Consumer Reviews and Testimonials Rule Q&A (implied conditions)",
+      "source_ids": [
+        "S4",
+        "S6"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/section-465.4",
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      ],
+      "summary_en": "Implied positive wording detected — ask for an honest review with no sentiment.",
+      "summary_ko": "긍정 감정을 암시하는 표현이 감지되었습니다. 감정 표현 없이 솔직한 후기를 요청하세요."
+    },
+    {
+      "id": "RC-003",
+      "code": "INCENTIVE_NOT_DISCLOSED",
+      "severity": "block",
+      "level": "high",
+      "detail": "BADGE_NOT_INCLUDED",
+      "basis": "16 CFR 255.5 — Disclosure of material connections (Endorsement Guides)",
+      "source_ids": [
+        "S7",
+        "S34"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5",
+        "https://www.federalregister.gov/documents/2023/07/26/2023-14795/guides-concerning-the-use-of-endorsements-and-testimonials-in-advertising"
+      ],
+      "summary_en": "A reward is offered but the disclosure badge is not included (badge_included is not true).",
+      "summary_ko": "보상이 걸려 있는데 대가 고지 배지가 포함되지 않았습니다(badge_included가 true가 아님)."
+    }
+  ],
+  "warnings": [],
+  "unverified": [],
+  "required_badge_text": {
+    "en": "This reviewer received a 10% discount on their next order for sharing an honest review (any star rating).",
+    "ko": "이 후기 작성자는 솔직한 후기에 대해 다음 구매 10% 할인을 받았습니다 (별점과 무관)."
+  },
+  "request_footer_text": {
+    "en": "You'll receive a 10% discount on your next order for sharing an honest review — any star rating counts.",
+    "ko": "솔직한 후기를 남겨주시면 다음 구매에 쓸 10% 할인을 드려요 (별점과 무관)."
+  },
+  "badge_required": true,
+  "badge_included": false,
+  "badge_satisfied": false,
+  "locked_options": [
+    {
+      "option": "incentive_given_sentiment",
+      "reason": "16 CFR 465.4"
+    }
+  ],
+  "checks": [
+    {
+      "code": "SENTIMENT_NEUTRAL",
+      "passed": false
+    },
+    {
+      "code": "DISCLOSURE_PRESENT",
+      "passed": false
+    },
+    {
+      "code": "PLATFORM_ALLOWS_INCENTIVE",
+      "passed": true
+    },
+    {
+      "code": "RATING_INDEPENDENT",
+      "passed": false
+    },
+    {
+      "code": "UNCONDITIONAL_COUPON_SEPARATE",
+      "passed": true
+    },
+    {
+      "code": "NO_SELECTIVE_SOLICITATION",
+      "passed": true
+    },
+    {
+      "code": "NO_SURVEY_GATE",
+      "passed": true
+    },
+    {
+      "code": "NO_EDIT_OR_REMOVAL_REWARD",
+      "passed": true
+    },
+    {
+      "code": "NO_FAKE_OR_GUARANTEED_REVIEW",
+      "passed": true
+    },
+    {
+      "code": "NO_NEGATIVE_DISCOURAGING",
+      "passed": true
+    },
+    {
+      "code": "NO_IN_STORE_PRESSURE_OR_SPECIFIC_CONTENT",
+      "passed": true
+    },
+    {
+      "code": "NO_UNDISCLOSED_INSIDER",
+      "passed": true
+    },
+    {
+      "code": "KOREAN_ECONOMIC_DISCLOSURE",
+      "passed": true
+    },
+    {
+      "code": "QUIET_HOURS_OK",
+      "passed": true
+    },
+    {
+      "code": "FREQUENCY_CAP_OK",
+      "passed": true
+    },
+    {
+      "code": "OPT_OUT_PRESENT",
+      "passed": true
+    }
+  ],
+  "safe_rewrite": {
+    "based_on": "RC-001",
+    "en": "Share an honest review — any star rating is welcome — and get 10% off your next order. The reward is the same for every rating.",
+    "ko": "솔직한 후기를 남겨주시면 다음 구매에 쓸 10% 할인을 드려요 (어떤 별점이든 같은 혜택)."
+  },
+  "summary": "block — 3건 적발 (RC-001, RC-002, RC-003)",
+  "receipt_hash": "d9567d62f32665bd3b819795079696acc553912ee2a250700cf7aa64eee97b7a"
+}

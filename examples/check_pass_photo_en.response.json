@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "tool": "check_incentive_compliance",
+  "service": "review-collector",
+  "service_version": "1.0.0",
+  "rules_version": "1.0.0",
+  "legal_disclaimer": {
+    "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+    "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+  },
+  "honest_limits": {
+    "en": "Rule-based flags on the platform, incentive, wording and channel you supply — not legal advice and not a platform ruling. Missing facts (audience, all_buyers, insider relationship) stay 'unverified' instead of being assumed. Check current FTC/state law and platform policies before sending.",
+    "ko": "입력한 플랫폼·보상·문구·채널에 대한 규칙 기반 판정일 뿐 법률 자문이나 플랫폼의 공식 판정이 아닙니다. 확인되지 않은 사실(대상 고객, 전 구매자 여부, 관계)은 추정하지 않고 unverified로 남깁니다. 발송 전 최신 FTC·주 법령과 플랫폼 정책을 확인하세요."
+  },
+  "verdict": "allow_with_disclosure",
+  "verdict_group": "pass",
+  "compliant": true,
+  "input_summary": {
+    "platform": "own_site",
+    "target": "own_store_review",
+    "jurisdiction": "US",
+    "locale": "en",
+    "message_channel": "email",
+    "incentive_mode": "neutral_photo_reward",
+    "incentive_percent": "10",
+    "incentive_condition": "photo",
+    "matrix_decision": "allow",
+    "message_text_length": 302,
+    "message_text_sha256_prefix": "7d8a65e6a656"
+  },
+  "violations": [],
+  "warnings": [],
+  "unverified": [],
+  "required_badge_text": {
+    "en": "This reviewer received a 10% reward for sharing an honest photo review (any star rating).",
+    "ko": "이 후기 작성자는 솔직한 사진 후기에 대해 결제 금액의 10% 리워드를 받았습니다 (별점과 무관)."
+  },
+  "request_footer_text": {
+    "en": "You'll receive a 10% reward for sharing an honest photo review — any star rating counts.",
+    "ko": "솔직한 사진 후기를 올려주시면 결제 금액의 10%를 리워드로 드려요 (별점과 무관)."
+  },
+  "badge_required": true,
+  "badge_included": true,
+  "badge_satisfied": true,
+  "locked_options": [
+    {
+      "option": "incentive_given_sentiment",
+      "reason": "16 CFR 465.4"
+    }
+  ],
+  "checks": [
+    {
+      "code": "SENTIMENT_NEUTRAL",
+      "passed": true
+    },
+    {
+      "code": "DISCLOSURE_PRESENT",
+      "passed": true
+    },
+    {
+      "code": "PLATFORM_ALLOWS_INCENTIVE",
+      "passed": true
+    },
+    {
+      "code": "RATING_INDEPENDENT",
+      "passed": true
+    },
+    {
+      "code": "UNCONDITIONAL_COUPON_SEPARATE",
+      "passed": true
+    },
+    {
+      "code": "NO_SELECTIVE_SOLICITATION",
+      "passed": true
+    },
+    {
+      "code": "NO_SURVEY_GATE",
+      "passed": true
+    },
+    {
+      "code": "NO_EDIT_OR_REMOVAL_REWARD",
+      "passed": true
+    },
+    {
+      "code": "NO_FAKE_OR_GUARANTEED_REVIEW",
+      "passed": true
+    },
+    {
+      "code": "NO_NEGATIVE_DISCOURAGING",
+      "passed": true
+    },
+    {
+      "code": "NO_IN_STORE_PRESSURE_OR_SPECIFIC_CONTENT",
+      "passed": true
+    },
+    {
+      "code": "NO_UNDISCLOSED_INSIDER",
+      "passed": true
+    },
+    {
+      "code": "KOREAN_ECONOMIC_DISCLOSURE",
+      "passed": true
+    },
+    {
+      "code": "QUIET_HOURS_OK",
+      "passed": true
+    },
+    {
+      "code": "FREQUENCY_CAP_OK",
+      "passed": true
+    },
+    {
+      "code": "OPT_OUT_PRESENT",
+      "passed": true
+    }
+  ],
+  "safe_rewrite": null,
+  "summary": "allow_with_disclosure — no violations · disclosure badge included",
+  "receipt_hash": "9905b9439eb3daae1dced27db6584d5a6689f285ec7cfffde8a4f384a0dd6fbe"
+}

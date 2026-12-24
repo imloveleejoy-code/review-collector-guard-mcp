@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "tool": "score_send_timing",
+  "service": "review-collector",
+  "service_version": "1.0.0",
+  "rules_version": "1.0.0",
+  "legal_disclaimer": {
+    "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+    "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+  },
+  "honest_limits": {
+    "en": "Rule-based timing score from the event time, timezone, quiet hours and frequency cap you supply — not legal advice and not a delivery guarantee. TCPA/SMS consent must be obtained separately; quiet hours reduce friction and legal risk but do not replace local law.",
+    "ko": "입력한 이벤트 시각·타임존·조용한 시간·빈도 상한으로 계산한 규칙 기반 점수일 뿐 법률 자문도, 발송 보장도 아닙니다. TCPA·문자 수신 동의는 별도로 받아야 하며, 조용한 시간 준수는 마찰과 법적 위험을 줄이는 장치일 뿐 현지 법령을 대신하지 않습니다."
+  },
+  "event": "visit_completed",
+  "category": "restaurant",
+  "channel": "email",
+  "timezone": "Pacific/Honolulu",
+  "locale": "en",
+  "occurred_at_local": "2026-12-22T16:45:00-10:00",
+  "base_delay_minutes": 45,
+  "raw_send_at": "2026-12-22T17:30:00-10:00",
+  "best_send_at": "2026-12-22T17:30:00-10:00",
+  "candidates": [
+    "2026-12-22T17:30:00-10:00",
+    "2026-12-23T10:00:00-10:00"
+  ],
+  "score": 20,
+  "band": "hold",
+  "reason_codes": [
+    "FREQUENCY_CAP_REACHED",
+    "BASE_DELAY_45M"
+  ],
+  "hold": {
+    "code": "FREQUENCY_CAP_REACHED",
+    "en": "4 review-related messages already went to this customer in the last 30 days (cap 4) — wait before the next request.",
+    "ko": "최근 30일 동안 리뷰 관련 메시지가 이미 4건(상한 4건) 나갔습니다 — 다음 요청은 잠시 후에 하세요."
+  },
+  "explain": "Hold: 4 review-related messages already went out in the last 30 days (cap 4). Wait before the next request.",
+  "checks": [
+    {
+      "code": "QUIET_HOURS_OK",
+      "passed": true
+    },
+    {
+      "code": "SEND_WINDOW_OK",
+      "passed": true
+    },
+    {
+      "code": "FREQUENCY_CAP_OK",
+      "passed": false
+    },
+    {
+      "code": "PRIOR_OPENS_OK",
+      "passed": true
+    }
+  ],
+  "quiet_hours": {
+    "start": "20:00",
+    "end": "09:00",
+    "applies": true,
+    "raw_in_quiet_hours": false,
+    "best_in_quiet_hours": false
+  },
+  "frequency": {
+    "request_count_30d": 4,
+    "cap": 4,
+    "remaining": 0,
+    "exceeded": true
+  },
+  "warnings": [],
+  "receipt_hash": "bd322795a8f43a9eb1f1d97ba5980eaf4ccd85e99e7670fe3b640e35aa0170a8"
+}

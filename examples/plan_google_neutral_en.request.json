@@ -1,0 +1,9 @@
+{
+  "channel": "google_business",
+  "event": "visit_completed",
+  "occurred_at": "2026-12-22T16:45:00-10:00",
+  "timezone": "Pacific/Honolulu",
+  "locale": "en",
+  "category": "restaurant",
+  "incentive_mode": "photo_reward_pct"
+}

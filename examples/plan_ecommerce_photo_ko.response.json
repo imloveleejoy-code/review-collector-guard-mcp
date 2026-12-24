@@ -1,0 +1,133 @@
+{
+  "status": "ok",
+  "tool": "plan_review_sequence",
+  "service": "review-collector",
+  "service_version": "1.0.0",
+  "rules_version": "1.0.0",
+  "legal_disclaimer": {
+    "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+    "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+  },
+  "honest_limits": {
+    "en": "Deterministic schedule computed from the event time, timezone, category and channel rules you supply — not legal advice. The plan assumes consent flags are accurate and that no stop condition has occurred (opt-out, refund, dispute, already reviewed). Re-check state before every send; actual email/SMS delivery, opt-out handling and platform compliance stay with your system.",
+    "ko": "입력한 이벤트 시각·타임존·업종·채널 규칙으로 계산한 결정적 일정일 뿐 법률 자문이 아닙니다. 동의 플래그가 정확하고 중단 사유(수신거부·환불·분쟁·이미 작성)가 없다고 가정합니다. 실제 발송 전 상태를 다시 확인하세요. 이메일·문자 발송, 수신거부 처리, 플랫폼 준수는 이용하는 시스템의 몫입니다."
+  },
+  "locale": "ko",
+  "plan": {
+    "eligible": true,
+    "track": "own_store_incentivized",
+    "locked_reasons": [],
+    "ineligible_reasons": [],
+    "incentive_mode_effective": "neutral_photo_reward",
+    "incentive_pct": "10",
+    "steps": [
+      {
+        "step": 1,
+        "kind": "request",
+        "channel": "email",
+        "send_at": "2026-12-23T10:00:00-10:00",
+        "template_id": "own_photo_request_ko_v1",
+        "badge_required": true
+      },
+      {
+        "step": 2,
+        "kind": "reminder",
+        "channel": "email",
+        "send_at": "2026-12-24T10:00:00-10:00",
+        "offset_hours": 24,
+        "template_id": "own_photo_reminder1_ko_v1",
+        "badge_required": true
+      },
+      {
+        "step": 3,
+        "kind": "reminder",
+        "channel": "email",
+        "send_at": "2026-12-26T10:00:00-10:00",
+        "offset_hours": 72,
+        "template_id": "own_photo_reminder2_ko_v1",
+        "badge_required": true
+      },
+      {
+        "step": 4,
+        "kind": "reminder",
+        "channel": "email",
+        "send_at": "2026-12-30T10:00:00-10:00",
+        "offset_hours": 168,
+        "template_id": "own_photo_reminder3_ko_v1",
+        "badge_required": true
+      }
+    ],
+    "stop_rules": [
+      "opt_out",
+      "already_reviewed",
+      "returned_refunded",
+      "dispute_open",
+      "order_canceled",
+      "hard_bounce",
+      "consent_revoked"
+    ]
+  },
+  "compliance": {
+    "badge_required": true,
+    "rating_independent": true,
+    "badge_text": {
+      "en": "This reviewer received a 10% reward for sharing an honest photo review (any star rating).",
+      "ko": "이 후기 작성자는 솔직한 사진 후기에 대해 결제 금액의 10% 리워드를 받았습니다 (별점과 무관)."
+    },
+    "request_footer": {
+      "en": "You'll receive a 10% reward for sharing an honest photo review — any star rating counts.",
+      "ko": "솔직한 사진 후기를 올려주시면 결제 금액의 10%를 리워드로 드려요 (별점과 무관)."
+    },
+    "opt_out_required": true,
+    "opt_out_hint": {
+      "en": "Include an unsubscribe link ('Unsubscribe') in every email (CAN-SPAM).",
+      "ko": "모든 이메일에 수신거부 링크('수신거부')를 넣으세요(CAN-SPAM)."
+    }
+  },
+  "separate_message": null,
+  "timing": {
+    "score": 71,
+    "band": "good",
+    "best_send_at": "2026-12-23T10:00:00-10:00",
+    "reason_codes": [
+      "BASE_DELAY_12H",
+      "SHIFTED_OUT_OF_QUIET_HOURS",
+      "NO_FREQUENCY_CAP"
+    ],
+    "hold": null,
+    "explain": "리테일: 배송 완료 후 12시간이 조용한 시간에 걸려 다음 로컬 10:00 창(2026-12-23 10:00 (Pacific/Honolulu))으로 옮겼습니다."
+  },
+  "warnings": [
+    {
+      "code": "CUSTOMER_DEFAULTS_ASSUMED",
+      "en": "customer was not supplied — assumed email is available with transactional consent (pass customer flags to override).",
+      "ko": "customer가 없어 이메일 주소와 거래성 동의가 있다고 가정했습니다(플래그를 넘기면 바뀝니다)."
+    },
+    {
+      "code": "EMAIL_OPT_OUT_REQUIRED",
+      "en": "Include an unsubscribe link in every email (CAN-SPAM).",
+      "ko": "모든 이메일에 수신거부 링크를 넣으세요(CAN-SPAM)."
+    }
+  ],
+  "summary": "own_store_incentivized · neutral_photo_reward 10% · 4단계(요청 1 + 리마인드 3) · 첫 발송 2026-12-23T10:00:00-10:00",
+  "input_summary": {
+    "channel": "own_site",
+    "event": "order_delivered",
+    "occurred_at_local": "2026-12-22T18:30:00-10:00",
+    "timezone": "Pacific/Honolulu",
+    "category": "retail",
+    "order_state": "delivered",
+    "order_amount_usd": 0.0,
+    "has_reviewed": false,
+    "max_reminders": 3,
+    "prior_requests_30d": 0,
+    "incentive_mode_requested": "neutral_photo_reward",
+    "incentive_mode_effective": "neutral_photo_reward",
+    "incentive_pct": "10",
+    "delivery_channel": "email",
+    "customer_flags_supplied": false,
+    "intake_url_chars": 0,
+    "intake_url_sha256_prefix": null
+  },
+  "receipt_hash": "147fdf45322d7f4462360c4337fa68798fbc01089c106594886f902d23f6cdcc"
+}

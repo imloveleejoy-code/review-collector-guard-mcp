@@ -1,0 +1,8 @@
+{
+  "event": "visit_completed",
+  "occurred_at": "2026-12-22T16:45:00-10:00",
+  "timezone": "Pacific/Honolulu",
+  "category": "restaurant",
+  "channel": "email",
+  "locale": "ko"
+}
