@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "template_version": "1.0.0",
+  "service": "review-collector",
+  "placeholders": [
+    "{first_name}",
+    "{store}",
+    "{owner_name}",
+    "{intake_url}",
+    "{google_review_link}",
+    "{shop_review_url}",
+    "{business_contact}",
+    "{pct}"
+  ],
+  "industries": {
+    "cafe": {
+      "label_en": "Cafe / Restaurant",
+      "label_ko": "카페·식당",
+      "sequence_category": "restaurant",
+      "default_event": "visit_completed",
+      "context_en": "Visit-based business (coffee, food, dining). Best moment: right after the visit.",
+      "context_ko": "방문 기반 업종(커피·음식·외식). 가장 좋은 순간은 방문 직후입니다.",
+      "thanks_en": "Hi {first_name}, thanks for visiting {store}.",
+      "thanks_ko": "{first_name}님, {store}에 와 주셔서 감사합니다.",
+      "experience_phrase_en": "about your visit",
+      "experience_phrase_ko": "방문 경험에 대한",
+      "widget_question_en": "How was your visit?",
+      "widget_question_ko": "오늘 방문 어떠셨나요?",
+      "owner_sentence_en": "Thank you for stopping by — I'd honestly love to hear how it went, good or bad.",
+      "owner_sentence_ko": "들러주셔서 감사해요. 괜찮으셨는지 솔직한 이야기 한마디 들려주시면 큰 힘이 됩니다."
+    },
+    "local_service": {
+      "label_en": "Local Service (home & trade)",
+      "label_ko": "지역 서비스(출장·시공)",
+      "sequence_category": "service",
+      "default_event": "service_completed",
+      "context_en": "On-site or appointment-based service (repairs, cleaning, trades). Best moment: right after the job.",
+      "context_ko": "출장·방문 서비스(수리·청소·시공). 가장 좋은 순간은 작업 직후입니다.",
+      "thanks_en": "Hi {first_name}, thanks for choosing {store} for your recent service.",
+      "thanks_ko": "{first_name}님, {store}에 서비스를 맡겨 주셔서 감사합니다.",
+      "experience_phrase_en": "about the service",
+      "experience_phrase_ko": "서비스 경험에 대한",
+      "widget_question_en": "How did the service go?",
+      "widget_question_ko": "서비스는 어떠셨나요?",
+      "owner_sentence_en": "Thank you for trusting us with your home — I'd honestly love to hear how the visit went, good or bad.",
+      "owner_sentence_ko": "집을 맡겨주셔서 감사해요. 작업이 어떠셨는지 솔직한 이야기 한마디 들려주시면 큰 힘이 됩니다."
+    },
+    "ecommerce": {
+      "label_en": "Ecommerce / Online Store",
+      "label_ko": "이커머스·온라인 스토어",
+      "sequence_category": "retail",
+      "default_event": "order_delivered",
+      "context_en": "Shipped goods (online store). Best moment: after delivery, once the customer has opened the parcel.",
+      "context_ko": "배송 상품(온라인 스토어). 가장 좋은 순간은 배송 완료 후 고객이 상품을 열어본 직후입니다.",
+      "thanks_en": "Hi {first_name}, thanks for your order from {store} — we appreciate you.",
+      "thanks_ko": "{first_name}님, {store} 주문해 주셔서 감사합니다.",
+      "experience_phrase_en": "about your order",
+      "experience_phrase_ko": "주문 경험에 대한",
+      "widget_question_en": "How was your order?",
+      "widget_question_ko": "주문하신 상품 어떠셨나요?",
+      "owner_sentence_en": "Thank you for shopping with us — I'd honestly love to hear how it went, good or bad.",
+      "owner_sentence_ko": "저희 스토어를 찾아주셔서 감사해요. 받아보신 상품이 어떠셨는지 솔직한 이야기 들려주시면 큰 힘이 됩니다."
+    },
+    "salon": {
+      "label_en": "Salon / Beauty",
+      "label_ko": "살롱·뷰티",
+      "sequence_category": "beauty",
+      "default_event": "visit_completed",
+      "context_en": "Appointment-based beauty service (hair, nails, skin). Best moment: about 2 hours after the appointment.",
+      "context_ko": "예약 기반 뷰티 서비스(헤어·네일·피부). 가장 좋은 순간은 시술 약 2시간 후입니다.",
+      "thanks_en": "Hi {first_name}, thanks for visiting {store} today.",
+      "thanks_ko": "{first_name}님, 오늘 {store}에 와 주셔서 감사합니다.",
+      "experience_phrase_en": "about your appointment",
+      "experience_phrase_ko": "시술 경험에 대한",
+      "widget_question_en": "How was your appointment?",
+      "widget_question_ko": "오늘 시술 어떠셨나요?",
+      "owner_sentence_en": "Thank you for sitting with us today — I'd honestly love to hear how your appointment went, good or bad.",
+      "owner_sentence_ko": "오늘 저희와 함께해 주셔서 감사해요. 시술은 어떠셨는지 솔직한 이야기 한마디 들려주시면 큰 힘이 됩니다."
+    },
+    "digital": {
+      "label_en": "Digital Product / Download",
+      "label_ko": "디지털 상품·다운로드",
+      "sequence_category": "digital",
+      "default_event": "order_fulfilled",
+      "context_en": "Instant digital delivery (download, template, course). Best moment: about an hour after download.",
+      "context_ko": "즉시 전달되는 디지털 상품(다운로드·템플릿·강의). 가장 좋은 순간은 다운로드 약 1시간 후입니다.",
+      "thanks_en": "Hi {first_name}, thanks for your purchase from {store}.",
+      "thanks_ko": "{first_name}님, {store}에서 구매해 주셔서 감사합니다.",
+      "experience_phrase_en": "about your purchase",
+      "experience_phrase_ko": "구매 경험에 대한",
+      "widget_question_en": "How was the product?",
+      "widget_question_ko": "구매하신 상품 어떠셨나요?",
+      "owner_sentence_en": "Thank you for trying our product — I'd honestly love to hear how it worked for you, good or bad.",
+      "owner_sentence_ko": "저희 상품을 이용해 주셔서 감사해요. 어떠셨는지 솔직한 이야기 들려주시면 큰 힘이 됩니다."
+    }
+  },
+  "channels": {
+    "own_site": {
+      "label_en": "own store (DTC)",
+      "label_ko": "자사몰(DTC)",
+      "track": "own_store",
+      "review_requests_allowed": true,
+      "incentive_allowed": true,
+      "note_en": "Own-store review track: neutral, rating-independent store discount, or rating-independent photo reward with a mandatory disclosure badge.",
+      "note_ko": "자사몰 후기 트랙: 중립 요청, 별점 무관 다음 구매 할인, 또는 별점 무관 사진 리워드(대가 고지 배지 필수)."
+    },
+    "google": {
+      "label_en": "Google Business Profile",
+      "label_ko": "Google 비즈니스 프로필",
+      "track": "google_neutral",
+      "review_requests_allowed": true,
+      "incentive_allowed": false,
+      "note_en": "Google track: neutral wording only, the same request to every customer, no incentive or coupon mentioned. A separate thank-you coupon (with no review mention) is allowed on its own.",
+      "note_ko": "Google 트랙: 중립 문구만, 모든 고객에게 동일한 요청, 보상·쿠폰 언급 금지. 리뷰 언급이 없는 별도 감사 쿠폰 메시지는 따로 보낼 수 있습니다."
+    },
+    "yelp": {
+      "label_en": "Yelp",
+      "label_ko": "Yelp",
+      "track": "yelp_listen_only",
+      "review_requests_allowed": false,
+      "incentive_allowed": false,
+      "note_en": "Yelp track: do not ask customers for reviews at all (no links by email or text) and never offer incentives. Read and reply to reviews only.",
+      "note_ko": "Yelp 트랙: 고객에게 리뷰를 요청하는 것 자체가 금지(이메일·문자 링크 포함)이며 보상도 금지입니다. 자발적 리뷰를 읽고 답글만 다세요."
+    },
+    "amazon": {
+      "label_en": "Amazon",
+      "label_ko": "Amazon",
+      "track": "amazon_listen_only",
+      "review_requests_allowed": false,
+      "incentive_allowed": false,
+      "note_en": "Amazon track: no incentives outside Amazon Vine, and this tool does not send Amazon review campaigns. Sellers use Amazon Seller Central's own Request a Review button.",
+      "note_ko": "Amazon 트랙: Amazon Vine 외 인센티브 금지, 이 도구는 Amazon 리뷰 캠페인을 보내지 않습니다. 판매자는 Amazon Seller Central의 자체 리뷰 요청 버튼을 사용하세요."
+    },
+    "shop_app": {
+      "label_en": "Shopify Shop app",
+      "label_ko": "Shopify Shop 앱",
+      "track": "shop_neutral",
+      "review_requests_allowed": true,
+      "incentive_allowed": false,
+      "note_en": "Shop app track: neutral wording only, no reward for reviews. A separate thank-you message not tied to a Shop review is allowed on its own.",
+      "note_ko": "Shop 앱 트랙: 중립 문구만, 후기 보상 금지. Shop 후기와 연결되지 않은 별도 감사 메시지는 따로 보낼 수 있습니다."
+    }
+  },
+  "opt_out": {
+    "email_en": "· Unsubscribe",
+    "email_ko": "· 수신거부",
+    "sms_en": "Reply STOP to opt out.",
+    "sms_ko": "수신거부는 STOP 회신."
+  },
+  "locked_notices": {
+    "yelp": {
+      "en": "Yelp prohibits asking customers for reviews (including review links by email or text) and any incentive for reviews. Use Yelp only to read and reply to reviews customers leave on their own.",
+      "ko": "Yelp는 고객에게 리뷰를 요청하는 것 자체(이메일·문자 링크 포함)와 리뷰 대가 보상을 금지합니다. Yelp에서는 고객이 자발적으로 남긴 리뷰를 읽고 답글만 다세요."
+    },
+    "amazon": {
+      "en": "Amazon prohibits incentivized reviews outside Amazon Vine, and sellers must use Amazon Seller Central's own Request a Review button. This tool does not send Amazon review campaigns — request through Amazon directly, with no incentives.",
+      "ko": "Amazon은 Vine 외 인센티브 리뷰를 금지하며, 판매자는 Amazon Seller Central의 자체 리뷰 요청 버튼만 사용해야 합니다. 이 도구는 Amazon 리뷰 캠페인을 보내지 않습니다 — Amazon에서 직접, 보상 없이 요청하세요."
+    },
+    "incentive_on_google": {
+      "en": "Google prohibits any incentive for reviews. This template stays neutral with no reward mentioned; keep the reward on your own-store review track.",
+      "ko": "Google은 리뷰에 대한 어떤 보상도 금지합니다. 이 문구는 보상 언급이 없는 중립 문구로 유지됩니다. 보상은 자사몰 후기 트랙에서만 쓰세요."
+    },
+    "incentive_on_shop_app": {
+      "en": "Shop app guidelines prohibit rewards for reviews. This template stays neutral with no reward mentioned.",
+      "ko": "Shop 앱 가이드라인은 후기 보상을 금지합니다. 이 문구는 보상 언급이 없는 중립 문구로 유지됩니다."
+    }
+  },
+  "public_reply": {
+    "yelp": {
+      "en": "Thank you for taking the time to share this, {first_name}. We're sorry your experience fell short — please contact us at {business_contact} so we can make it right. — {owner_name}, {store}",
+      "ko": "이야기 남겨주셔서 감사합니다, {first_name}님. 기대에 못 미친 경험이었다니 죄송합니다. {business_contact}로 연락 주시면 직접 해결해 드리겠습니다. — {store} {owner_name}"
+    }
+  },
+  "do_not_say": [
+    {
+      "en": "Leave a 5-star review and get 10% off",
+      "ko": "5점 주시면 다음 구매 10% 할인해 드려요",
+      "why_en": "Sentiment-conditioned incentive (RC-001, RC-002).",
+      "why_ko": "별점·감정 조건 보상(RC-001, RC-002)."
+    },
+    {
+      "en": "Did you love it? Share a positive review!",
+      "ko": "만족하셨다면 좋은 후기를 남겨주세요",
+      "why_en": "Implied positive wording (RC-002).",
+      "why_ko": "묵시적 긍정 표현(RC-002)."
+    },
+    {
+      "en": "Only happy customers — here's our Google link",
+      "ko": "만족하신 분만 Google 리뷰 링크를 남겨주세요",
+      "why_en": "Selective solicitation / review gating (RC-005, RC-011).",
+      "why_ko": "선택적 요청·리뷰 게이팅(RC-005, RC-011)."
+    },
+    {
+      "en": "Edit or remove your review and we'll send a coupon",
+      "ko": "리뷰 수정해주시면 쿠폰 드려요",
+      "why_en": "Reward for editing or removing a review (RC-006).",
+      "why_ko": "후기 수정·삭제 대가(RC-006)."
+    },
+    {
+      "en": "Please don't leave a negative review — contact us first",
+      "ko": "불편하시면 리뷰 대신 연락 주세요",
+      "why_en": "Discouraging negative reviews (RC-008).",
+      "why_ko": "부정 리뷰 만류(RC-008)."
+    },
+    {
+      "en": "Take our satisfaction survey first — only then we send the review link",
+      "ko": "만족도 조사 후 만족한 분만 리뷰 링크를 보내드려요",
+      "why_en": "Survey gate before review (RC-011).",
+      "why_ko": "만족도 조사 게이팅(RC-011)."
+    }
+  ],
+  "required_disclosures": [
+    {
+      "en": "A review incentive must be disclosed everywhere it appears (request message, review card, admin screen, CSV export). The disclosure badge cannot be turned off.",
+      "ko": "리뷰 보상은 보상이 언급되는 모든 곳(요청 메시지·후기 카드·관리 화면·CSV 내보내기)에 고지해야 합니다. 대가 고지 배지는 끌 수 없습니다."
+    },
+    {
+      "en": "Email and SMS must include an opt-out ('Unsubscribe' or 'Reply STOP').",
+      "ko": "이메일·문자는 수신거부 문구('수신거부' 또는 'STOP 회신')를 포함해야 합니다."
+    },
+    {
+      "en": "The reward must be identical for every star rating and must never depend on the review's sentiment.",
+      "ko": "보상은 별점과 무관하게 모두 동일해야 하며 후기 감정에 따라 달라질 수 없습니다."
+    },
+    {
+      "en": "Google, Yelp, Amazon and Shop app: no incentives. Yelp: do not send review requests at all.",
+      "ko": "Google·Yelp·Amazon·Shop 앱: 보상 금지. Yelp: 리뷰 요청 자체를 보내지 않습니다."
+    },
+    {
+      "en": "Staff, owners, relatives or friends who review must disclose that relationship; otherwise do not ask insiders for reviews.",
+      "ko": "직원·사장·친인척·지인이 후기를 남기면 그 관계를 분명히 밝혀야 하며, 그렇지 않으면 내부 관계자에게 후기를 부탁하지 않습니다."
+    },
+    {
+      "en": "This is rule-based reference copy, not legal advice — check current FTC/state law and platform policies before sending.",
+      "ko": "규칙 기반 참고 문구일 뿐 법률 자문이 아닙니다. 발송 전 최신 FTC·주 법령과 플랫폼 정책을 확인하세요."
+    }
+  ],
+  "source_basis": [
+    "16 CFR 465.2",
+    "16 CFR 465.4",
+    "16 CFR 465.5",
+    "16 CFR 465.7",
+    "16 CFR 255.5",
+    "Google Maps UGC policy",
+    "Yelp Terms of Service",
+    "Amazon Customer Review Policy",
+    "Shopify Shop product review guidelines",
+    "CAN-SPAM",
+    "TCPA",
+    "Korea 표시광고법 · 공정위 추천·보증 등에 관한 심사지침"
+  ]
+}

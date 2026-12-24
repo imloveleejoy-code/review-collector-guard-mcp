@@ -1,0 +1,1452 @@
+{
+  "schema_version": "1.0.0",
+  "rules_version": "1.0.0",
+  "service": "review-collector",
+  "service_version": "1.0.0",
+  "tool": "check_incentive_compliance",
+  "disclaimer": {
+    "en": "Rule-based flags only — not legal advice. Apply local law and platform updates.",
+    "ko": "규칙 기반 판정일 뿐 법률 자문이 아닙니다. 현지 법령과 플랫폼의 최신 정책을 확인하세요."
+  },
+  "jurisdictions": [
+    "US",
+    "KR"
+  ],
+  "verdict_policy": {
+    "verdicts": [
+      "allow",
+      "allow_with_disclosure",
+      "needs_fix",
+      "unverified",
+      "block"
+    ],
+    "verdict_group_map": {
+      "allow": "pass",
+      "allow_with_disclosure": "pass",
+      "needs_fix": "needs_fix",
+      "unverified": "unverified",
+      "block": "blocked"
+    },
+    "severity_to_group": {
+      "block": "block",
+      "warn": "needs_fix",
+      "info": "info"
+    },
+    "note": "high(block) > medium(warn) > low(info). Any block -> block; any warn -> needs_fix; any unresolved unknown -> unverified; badge required & satisfied -> allow_with_disclosure; else allow."
+  },
+  "limits": {
+    "max_text_chars": 20000,
+    "max_incentive_percent": 50,
+    "default_percent": 10,
+    "frequency_cap_per_30d": 4,
+    "default_quiet_hours": {
+      "start": "20:00",
+      "end": "09:00"
+    }
+  },
+  "source_catalog": {
+    "S1": {
+      "title": "FTC press release (2024-08-14): Final Rule Banning Fake Reviews and Testimonials",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials"
+    },
+    "S2": {
+      "title": "Federal Register 89 FR 68034 (2024-08-22): 16 CFR Part 465 Final Rule",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm"
+    },
+    "S3": {
+      "title": "eCFR: 16 CFR Part 465 — Rule on the Use of Consumer Reviews and Testimonials",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+    },
+    "S4": {
+      "title": "eCFR: 16 CFR §465.4 — Buying positive or negative consumer reviews",
+      "url": "https://www.ecfr.gov/current/title-16/section-465.4"
+    },
+    "S5": {
+      "title": "eCFR: 16 CFR §465.7 — Review suppression",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7"
+    },
+    "S6": {
+      "title": "FTC: The Consumer Reviews and Testimonials Rule — Questions and Answers",
+      "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+    },
+    "S7": {
+      "title": "eCFR: 16 CFR §255.5 — Disclosure of material connections",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5"
+    },
+    "S10": {
+      "title": "Google: Prohibited & restricted content (Maps UGC Policy)",
+      "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=en"
+    },
+    "S11": {
+      "title": "Google: Incentivized or Biased Reviews",
+      "url": "https://support.google.com/contributionpolicy/answer/16597558?hl=en"
+    },
+    "S12": {
+      "title": "Google: Tips to get more reviews (Business Profile)",
+      "url": "https://support.google.com/business/answer/3474122?hl=en"
+    },
+    "S13": {
+      "title": "Google: Business Profile restrictions for policy violations",
+      "url": "https://support.google.com/business/answer/14114287?hl=en"
+    },
+    "S14": {
+      "title": "Yelp Terms of Service (effective 2026-01-01)",
+      "url": "https://terms.yelp.com/tos/en_us/20260101_en_us/"
+    },
+    "S15": {
+      "title": "Yelp Support: Don't Ask for Reviews",
+      "url": "https://biz.yelp.com/support-center/Reviews/Best_Practices/Don-t-Ask-for-Reviews/en-US"
+    },
+    "S16": {
+      "title": "Amazon: Update on customer reviews (2016-10-03)",
+      "url": "https://www.aboutamazon.com/news/innovation-at-amazon/update-on-customer-reviews"
+    },
+    "S17": {
+      "title": "Amazon: How Amazon maintains a trusted review experience",
+      "url": "https://trustworthyshopping.aboutamazon.com/how-amazon-maintains-a-trusted-review-experience"
+    },
+    "S18": {
+      "title": "Amazon: About Promotional Content",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=T77pxIrSUKtMXsjWEy"
+    },
+    "S20": {
+      "title": "Shopify Help: Shop product reviews guidelines and requirements",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/shop/product-reviews/merchant-guidelines"
+    },
+    "S21": {
+      "title": "Shopify Blog: Ecommerce Reviews — How To Get and Display Them",
+      "url": "https://www.shopify.com/blog/15359677-why-online-store-owners-should-embrace-online-reviews"
+    },
+    "S30": {
+      "title": "공정거래위원회 보도자료(2024-11-15): 추천·보증 등에 관한 표시·광고 심사지침 개정 (2024-12-01 시행)",
+      "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=43669"
+    },
+    "S31": {
+      "title": "공정거래위원회 보도자료(2025-12-02): 경제적 이해관계 표시 안내서 개정본 배포",
+      "url": "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=46709"
+    },
+    "S32": {
+      "title": "Federal Register (2022-01-28): Fashion Nova consent order ($4.2M)",
+      "url": "https://www.federalregister.gov/documents/full_text/text/2022/01/28/2022-01775.txt"
+    },
+    "S33": {
+      "title": "Alston & Bird (2022-03-30): Online Retailer Settles with FTC over Hiding Negative Reviews",
+      "url": "https://www.alston.com/en/insights/publications/2022/03/online-retailer-settles-with-ftc"
+    },
+    "S34": {
+      "title": "Federal Register (2023-07-26): Endorsement Guides (16 CFR Part 255)",
+      "url": "https://www.federalregister.gov/documents/2023/07/26/2023-14795/guides-concerning-the-use-of-endorsements-and-testimonials-in-advertising"
+    },
+    "S35": {
+      "title": "SBS Biz (2025-12-02): 경품·할인권 노린 후기도 '뒷광고' 될 수 있다",
+      "url": "https://biz.sbs.co.kr/article/20000275836"
+    },
+    "S36": {
+      "title": "FTC: CAN-SPAM Act — A Compliance Guide for Business",
+      "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+    },
+    "S37": {
+      "title": "FCC: Stop Unwanted Robocalls and Texts (TCPA calling hours)",
+      "url": "https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts"
+    }
+  },
+  "platforms": {
+    "own_site": {
+      "aliases": [
+        "own_site",
+        "own_store",
+        "own-store",
+        "dtc",
+        "direct"
+      ],
+      "label_en": "own store (DTC)",
+      "label_ko": "자사몰(DTC)",
+      "incentive_allowed": true,
+      "locked_reason": null
+    },
+    "google": {
+      "aliases": [
+        "google",
+        "google_business",
+        "google_business_profile",
+        "google_maps",
+        "gbp"
+      ],
+      "label_en": "Google Business Profile",
+      "label_ko": "Google 비즈니스 프로필",
+      "incentive_allowed": false,
+      "locked_reason": "Google Maps UGC policy prohibits incentives for reviews (S10, S11)"
+    },
+    "yelp": {
+      "aliases": [
+        "yelp",
+        "yelp_business"
+      ],
+      "label_en": "Yelp",
+      "label_ko": "Yelp",
+      "incentive_allowed": false,
+      "locked_reason": "Yelp Terms of Service prohibit asking for reviews and any review incentive (S14, S15)"
+    },
+    "amazon": {
+      "aliases": [
+        "amazon",
+        "amazon_reviews",
+        "amazon_seller"
+      ],
+      "label_en": "Amazon",
+      "label_ko": "Amazon",
+      "incentive_allowed": false,
+      "locked_reason": "Amazon prohibits incentivized reviews outside Vine; tool-sent campaigns are not provided (S16, S17, S18)"
+    },
+    "shop_app": {
+      "aliases": [
+        "shop_app",
+        "shop",
+        "shopify_shop_app",
+        "shopify_shop"
+      ],
+      "label_en": "Shopify Shop app",
+      "label_ko": "Shopify Shop 앱",
+      "incentive_allowed": false,
+      "locked_reason": "Shop product review guidelines prohibit incentives for reviews (S20)"
+    }
+  },
+  "targets": {
+    "own_store_review": {
+      "channel": "own_site",
+      "aliases": [
+        "own_store_review",
+        "own_site_review",
+        "own_review"
+      ]
+    },
+    "google_review": {
+      "channel": "google",
+      "aliases": [
+        "google_review",
+        "google_business_review",
+        "gbp_review"
+      ]
+    },
+    "yelp_review": {
+      "channel": "yelp",
+      "aliases": [
+        "yelp_review"
+      ]
+    },
+    "amazon_review": {
+      "channel": "amazon",
+      "aliases": [
+        "amazon_review"
+      ]
+    },
+    "shop_app_review": {
+      "channel": "shop_app",
+      "aliases": [
+        "shop_app_review",
+        "shop_review",
+        "shopify_shop_review"
+      ]
+    }
+  },
+  "incentive_modes": {
+    "none": {
+      "aliases": [
+        "none",
+        "no_incentive"
+      ],
+      "label_en": "no incentive",
+      "label_ko": "보상 없음",
+      "condition": "none",
+      "badge_required": false,
+      "percent_default": null
+    },
+    "thank_you_unconditional": {
+      "aliases": [
+        "thank_you_unconditional",
+        "thank_you",
+        "unconditional_coupon",
+        "thank_you_coupon"
+      ],
+      "label_en": "unconditional thank-you coupon",
+      "label_ko": "무조건부 감사 쿠폰",
+      "condition": "none",
+      "badge_required": true,
+      "percent_default": 10
+    },
+    "neutral_store_discount": {
+      "aliases": [
+        "neutral_store_discount",
+        "next_order_pct",
+        "next_order_discount",
+        "store_discount"
+      ],
+      "label_en": "rating-neutral next-order discount",
+      "label_ko": "별점 무관 다음 구매 할인",
+      "condition": "review",
+      "badge_required": true,
+      "percent_default": 10
+    },
+    "neutral_photo_reward": {
+      "aliases": [
+        "neutral_photo_reward",
+        "photo_reward_pct",
+        "photo_reward"
+      ],
+      "label_en": "rating-neutral photo review reward",
+      "label_ko": "별점 무관 사진 후기 리워드",
+      "condition": "photo",
+      "badge_required": true,
+      "percent_default": 10
+    }
+  },
+  "incentive_matrix": {
+    "modes": [
+      "none",
+      "thank_you_unconditional",
+      "neutral_store_discount",
+      "neutral_photo_reward"
+    ],
+    "channels": [
+      "own_site",
+      "google",
+      "yelp",
+      "amazon",
+      "shop_app"
+    ],
+    "legend": {
+      "allow": "allowed",
+      "conditional": "allowed only when every listed condition is met",
+      "locked": "auto-locked by the tool (incentive rejected)",
+      "prohibited": "prohibited by platform policy (incentive rejected)"
+    },
+    "cells": {
+      "none": {
+        "own_site": {
+          "decision": "allow",
+          "conditions": [],
+          "reasons": [],
+          "badge_required": false,
+          "tool_campaign": true
+        },
+        "google": {
+          "decision": "conditional",
+          "conditions": [
+            "ALL_CUSTOMERS_SAME",
+            "NO_CONTENT_SPECIFICATION",
+            "NO_IN_STORE_PRESSURE",
+            "NO_INCENTIVE"
+          ],
+          "reasons": [],
+          "badge_required": false,
+          "tool_campaign": true
+        },
+        "yelp": {
+          "decision": "prohibited",
+          "conditions": [],
+          "reasons": [
+            "YELP_REQUEST_PROHIBITED"
+          ],
+          "badge_required": false,
+          "tool_campaign": true
+        },
+        "amazon": {
+          "decision": "conditional",
+          "conditions": [
+            "SELLER_USES_AMAZON_OWN_REQUEST_FEATURE",
+            "NO_INCENTIVE"
+          ],
+          "reasons": [
+            "AMAZON_TOOL_CAMPAIGN_NOT_PROVIDED"
+          ],
+          "badge_required": false,
+          "tool_campaign": false
+        },
+        "shop_app": {
+          "decision": "conditional",
+          "conditions": [
+            "NEUTRAL_WORDING_ONLY"
+          ],
+          "reasons": [],
+          "badge_required": false,
+          "tool_campaign": true
+        }
+      },
+      "thank_you_unconditional": {
+        "own_site": {
+          "decision": "allow",
+          "conditions": [
+            "SEPARATE_FROM_REVIEW_REQUEST"
+          ],
+          "reasons": [],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "google": {
+          "decision": "conditional",
+          "conditions": [
+            "SEPARATE_FROM_REVIEW_REQUEST",
+            "NO_REVIEW_MENTION"
+          ],
+          "reasons": [],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "yelp": {
+          "decision": "prohibited",
+          "conditions": [],
+          "reasons": [
+            "YELP_COUPON_REVIEW_COMBINATION_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "amazon": {
+          "decision": "prohibited",
+          "conditions": [],
+          "reasons": [
+            "AMAZON_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "shop_app": {
+          "decision": "conditional",
+          "conditions": [
+            "SEPARATE_THANK_YOU_MESSAGE_ONLY",
+            "NOT_LINKED_TO_SHOP_REVIEW"
+          ],
+          "reasons": [],
+          "badge_required": true,
+          "tool_campaign": true
+        }
+      },
+      "neutral_store_discount": {
+        "own_site": {
+          "decision": "allow",
+          "conditions": [
+            "RATING_INDEPENDENT",
+            "DISCLOSURE_BADGE_REQUIRED"
+          ],
+          "reasons": [],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "google": {
+          "decision": "locked",
+          "conditions": [],
+          "reasons": [
+            "GOOGLE_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "yelp": {
+          "decision": "locked",
+          "conditions": [],
+          "reasons": [
+            "YELP_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "amazon": {
+          "decision": "locked",
+          "conditions": [],
+          "reasons": [
+            "AMAZON_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "shop_app": {
+          "decision": "prohibited",
+          "conditions": [],
+          "reasons": [
+            "SHOP_APP_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        }
+      },
+      "neutral_photo_reward": {
+        "own_site": {
+          "decision": "allow",
+          "conditions": [
+            "RATING_INDEPENDENT",
+            "PHOTO_REQUIRED",
+            "DISCLOSURE_BADGE_REQUIRED"
+          ],
+          "reasons": [],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "google": {
+          "decision": "locked",
+          "conditions": [],
+          "reasons": [
+            "GOOGLE_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "yelp": {
+          "decision": "locked",
+          "conditions": [],
+          "reasons": [
+            "YELP_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "amazon": {
+          "decision": "locked",
+          "conditions": [],
+          "reasons": [
+            "AMAZON_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        },
+        "shop_app": {
+          "decision": "prohibited",
+          "conditions": [],
+          "reasons": [
+            "SHOP_APP_INCENTIVE_PROHIBITED"
+          ],
+          "badge_required": true,
+          "tool_campaign": true
+        }
+      }
+    }
+  },
+  "badge_templates": {
+    "neutral_store_discount": {
+      "en": "This reviewer received a {pct}% discount on their next order for sharing an honest review (any star rating).",
+      "ko": "이 후기 작성자는 솔직한 후기에 대해 다음 구매 {pct}% 할인을 받았습니다 (별점과 무관).",
+      "request_footer_en": "You'll receive a {pct}% discount on your next order for sharing an honest review — any star rating counts.",
+      "request_footer_ko": "솔직한 후기를 남겨주시면 다음 구매에 쓸 {pct}% 할인을 드려요 (별점과 무관)."
+    },
+    "neutral_photo_reward": {
+      "en": "This reviewer received a {pct}% reward for sharing an honest photo review (any star rating).",
+      "ko": "이 후기 작성자는 솔직한 사진 후기에 대해 결제 금액의 {pct}% 리워드를 받았습니다 (별점과 무관).",
+      "request_footer_en": "You'll receive a {pct}% reward for sharing an honest photo review — any star rating counts.",
+      "request_footer_ko": "솔직한 사진 후기를 올려주시면 결제 금액의 {pct}%를 리워드로 드려요 (별점과 무관)."
+    },
+    "thank_you_unconditional": {
+      "en": "This coupon was sent to all customers as a thank-you, with no review required.",
+      "ko": "이 쿠폰은 리뷰와 무관하게 모든 고객에게 감사 의미로 드렸습니다.",
+      "request_footer_en": "This coupon was sent to all customers as a thank-you, with no review required.",
+      "request_footer_ko": "이 쿠폰은 리뷰와 무관하게 모든 고객에게 감사 의미로 드렸습니다."
+    }
+  },
+  "text_helpers": {
+    "incentive_tokens": {
+      "en": [
+        "\\b\\d{1,2}\\s*%\\s*(?:off|discount|back|reward|cash\\s*back|cashback)\\b",
+        "\\b(?:discount|coupon|promo\\s*code|gift\\s*card|voucher|cash\\s*back|cashback|reward|refund|store\\s*credit)\\b",
+        "\\bfree\\s+(?:gift|product|item|meal|drink)\\b"
+      ],
+      "ko": [
+        "\\d{1,2}\\s*%\\s*(?:할인|환급|리워드|캐시백|적립|돌려|백)",
+        "(?:할인|쿠폰|리워드|캐시백|환급|적립금|사은품|경품|상품권|포인트)"
+      ]
+    },
+    "review_words": {
+      "en": [
+        "\\breview(?:s)?\\b",
+        "\\brating(?:s)?\\b",
+        "\\bfeedback\\b",
+        "\\bstars?\\b"
+      ],
+      "ko": [
+        "후기",
+        "리뷰",
+        "별점",
+        "평가"
+      ]
+    },
+    "rating_words": {
+      "en": [
+        "\\b[1-5][\\s-]?stars?\\b",
+        "\\bstar\\s+rating(?:s)?\\b"
+      ],
+      "ko": [
+        "\\d\\s*점",
+        "\\d\\s*성",
+        "별점",
+        "★"
+      ]
+    },
+    "thank_you_negation_patterns": {
+      "en": [
+        "\\bno\\s+reviews?\\s+(?:needed|required|necessary)?\\b",
+        "\\breviews?\\s+(?:is\\s+|are\\s+)?not\\s+(?:needed|required|necessary)\\b",
+        "\\bwithout\\s+(?:any\\s+|a\\s+)?reviews?\\b",
+        "\\bno\\s+strings\\s+attached\\b",
+        "\\bnot\\s+required\\b"
+      ],
+      "ko": [
+        "(?:리뷰|후기)\\s*[는은]?\\s*(?:전혀\\s*)?(?:필요\\s*없[어요다]*|무관|없이|없어도|불필요)",
+        "(?:리뷰|후기)\\s*없이"
+      ]
+    },
+    "economic_disclosure_markers_ko": [
+      "경제적 이해관계",
+      "경제적 대가",
+      "대가를 받",
+      "대가로",
+      "리워드를 받",
+      "제공받",
+      "지원받",
+      "사례금"
+    ],
+    "opt_out_patterns": {
+      "email": [
+        "\\bunsubscribe\\b",
+        "\\bopt[\\s-]?out\\b",
+        "수신\\s*거부",
+        "구독\\s*취소",
+        "그만\\s*받기",
+        "받지\\s*않기"
+      ],
+      "sms": [
+        "\\bunsubscribe\\b",
+        "\\bopt[\\s-]?out\\b",
+        "수신\\s*거부",
+        "구독\\s*취소",
+        "그만\\s*받기",
+        "받지\\s*않기",
+        "\\bstop\\b"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "RC-001",
+      "code": "SENTIMENT_CONDITIONED_INCENTIVE",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Sentiment- or rating-conditioned incentive",
+      "title_ko": "별점·감정 조건 보상",
+      "description_en": "A reward offered only for a positive review or a specific star rating — or a reward amount that changes with the rating — violates the FTC rule on buying positive or negative reviews (16 CFR 465.4). Eligibility and amount must be the same for every rating.",
+      "description_ko": "긍정 후기·특정 별점을 조건으로 보상을 주거나 별점에 따라 보상 금액을 달리하면 FTC 소비자 후기 규칙(16 CFR 465.4) 위반입니다. 자격과 금액은 어떤 별점에서도 같아야 합니다.",
+      "basis": "16 CFR 465.4 — Buying positive or negative consumer reviews",
+      "source_ids": [
+        "S4",
+        "S6",
+        "S10"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/section-465.4",
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en"
+      ],
+      "safe_replacement_en": "Share an honest review — any star rating is welcome — and get {pct}% off your next order. The reward is the same for every rating.",
+      "safe_replacement_ko": "솔직한 후기를 남겨주시면 다음 구매에 쓸 {pct}% 할인을 드려요 (어떤 별점이든 같은 혜택).",
+      "patterns": [
+        {
+          "detail": "RATING_DEPENDENT_AMOUNT",
+          "context": "always",
+          "en": [
+            "\\bratings?\\s+(?:will\\s+|can\\s+)?(?:decide|determine|affect|change|set)\\b[^.!?\\n]{0,40}\\b(?:reward|discount|refund|cash|gift|amount|payout|bonus)\\b",
+            "\\bhigher\\s+(?:star\\s+)?ratings?\\b[^.!?\\n]{0,30}\\b(?:more|bigger|higher|larger|bigger|better)\\b",
+            "\\b(?:more|bigger|higher|larger)\\s+(?:reward|discount|refund|bonus|cash)\\b[^.!?\\n]{0,25}\\bhigher\\s+(?:star\\s+)?rating\\b",
+            "\\b(?:4|four)\\s*(?:stars?|★)[^.!?\\n]{0,20}\\b(?:5|five)\\s*(?:stars?|★)\\s*(?:=|gets?|earns?|→|->)",
+            "\\b(?:5|five)[\\s-]?stars?\\s*(?:=|gets?|earns?|→|->)\\s*\\d{1,2}\\s*%"
+          ],
+          "ko": [
+            "별점\\s*(?:에\\s*따라|에\\s*따른|별|비례)",
+            "별점이\\s*높을수록",
+            "높은\\s*별점[^.!?\\n]{0,15}(?:더|많은|큰)\\s*(?:할인|리워드|환급|혜택)",
+            "별점\\s*5[^.!?\\n]{0,12}별점\\s*4",
+            "(?:4|5)\\s*성[^.!?\\n]{0,12}(?:=|→|은|는)\\s*\\d{1,2}\\s*%"
+          ]
+        },
+        {
+          "detail": "STAR_CONDITION_IN_TEXT",
+          "context": "incentive",
+          "en": [
+            "\\b(?:a\\s+)?(?:5|five)[\\s-]?stars?\\b",
+            "\\b(?:4|four)\\s*[-~–]\\s*(?:5|five)[\\s-]?stars?\\b",
+            "\\brate\\s+(?:us|me|it|your\\s+(?:visit|order|purchase|experience))\\s+(?:a\\s+)?(?:5|five)\\b",
+            "\\bgive\\s+(?:us|it|me)\\s+(?:a\\s+)?(?:5|five)\\b",
+            "\\bgive\\s+us\\s+(?:a\\s+)?(?:5|five)\\s+stars?\\b",
+            "\\bleave\\s+(?:us\\s+)?(?:a\\s+)?(?:5|five)[\\s-]?stars?\\b",
+            "\\bperfect\\s+(?:5|five)(?:[\\s-]?stars?)?\\b",
+            "\\bperfect\\s+(?:score|rating|stars?)\\b",
+            "\\btop[\\s-]?rated?\\s+(?:review|rating)\\b",
+            "5\\s*★",
+            "★{3,}"
+          ],
+          "ko": [
+            "5\\s*점",
+            "5\\s*성",
+            "별점\\s*5",
+            "★{2,}",
+            "별점(?:을|이)?\\s*(?:높게|높은|최고로|만점)",
+            "최고\\s*별점",
+            "만점\\s*(?:별점|평가|리뷰|후기)",
+            "(?:4|5)\\s*성\\s*(?:리뷰|후기)"
+          ]
+        },
+        {
+          "detail": "SENTIMENT_CONDITION_IN_TEXT",
+          "context": "incentive",
+          "en": [
+            "\\b(?:positive|good|glowing|favorable|favourable|great|wonderful)\\s+(?:reviews?|ratings?|feedback)\\b",
+            "\\bpositive\\s+(?:experience|feedback)\\b",
+            "\\b(?:negative|bad)\\s+(?:reviews?|ratings?)\\s+(?:in\\s+exchange|for\\s+(?:a\\s+)?(?:reward|discount|refund|cash|gift))\\b",
+            "\\bonly\\s+(?:if|when)\\s+(?:the\\s+|your\\s+)?(?:review|rating)\\s+is\\s+(?:positive|good|5|five)\\b"
+          ],
+          "ko": [
+            "긍정적인?\\s*(?:후기|리뷰|평가)",
+            "좋은\\s*(?:후기|리뷰|평가)",
+            "만족(?:스러운|한)?\\s*(?:후기|리뷰|평가)",
+            "최고였다는?\\s*(?:후기|리뷰|평가)",
+            "(?:부정적인?|나쁜)\\s*(?:후기|리뷰)[^.!?\\n]{0,20}(?:대가|보상|할인|쿠폰|리워드|환급)"
+          ]
+        }
+      ],
+      "details": {
+        "RATING_CONDITION_FIELD": {
+          "en": "rating_condition is set — a rating/emotion condition on a reward is prohibited (set it to null).",
+          "ko": "rating_condition이 설정되었습니다. 보상에 별점·감정 조건을 걸 수 없습니다(null로 두세요)."
+        },
+        "RATING_DEPENDENT_AMOUNT": {
+          "en": "The reward amount changes with the star rating — every rating must receive the same amount.",
+          "ko": "별점에 따라 보상 금액이 달라집니다. 어떤 별점이든 같은 금액을 지급해야 합니다."
+        },
+        "STAR_CONDITION_IN_TEXT": {
+          "en": "The message asks for a specific star rating together with a reward.",
+          "ko": "메시지가 보상과 함께 특정 별점(예: 5점)을 요구합니다."
+        },
+        "SENTIMENT_CONDITION_IN_TEXT": {
+          "en": "The message ties the reward to a positive review or positive feeling.",
+          "ko": "메시지가 보상을 긍정 후기·긍정 감정에 연결합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-002",
+      "code": "IMPLIED_POSITIVE_WORDING",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Implied positive wording",
+      "title_ko": "묵시적 긍정 표현",
+      "description_en": "Wording that asks only happy customers to review, or assumes a positive experience (\"Loved it?\", \"5-star\", \"만족하셨다면\"), implies a sentiment condition. Remove the sentiment from the ask.",
+      "description_ko": "\"Loved it?\", \"5-star\", \"만족하셨다면\"처럼 만족한 고객만을 향해 묻거나 긍정 경험을 전제하는 표현은 감정 조건을 묵시적으로 암시합니다. 요청 문구에서 감정 표현을 지우세요.",
+      "basis": "16 CFR 465.4; FTC Consumer Reviews and Testimonials Rule Q&A (implied conditions)",
+      "source_ids": [
+        "S4",
+        "S6"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/section-465.4",
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      ],
+      "safe_replacement_en": "If you have a minute, share an honest review — any rating is welcome.",
+      "safe_replacement_ko": "시간 되실 때 솔직한 후기를 남겨주세요 — 어떤 별점이든 환영입니다.",
+      "patterns": [
+        {
+          "detail": "IMPLIED_POSITIVE_PHRASE",
+          "context": "always",
+          "en": [
+            "\\b(?:did\\s+you\\s+)?(?:love|loved)\\s+it\\b",
+            "\\bloved\\s+(?:your|the)\\s+(?:experience|order|purchase|visit|meal|product|service)\\b",
+            "\\b(?:if\\s+you\\s+)?(?:loved|liked|enjoyed)\\s+it\\b",
+            "\\b5[\\s-]?stars?\\b",
+            "\\bfive[\\s-]?stars?\\b",
+            "\\bfive\\s+stars?\\b",
+            "\\brate\\s+us\\s+(?:5|five)\\b",
+            "\\bgive\\s+us\\s+(?:a\\s+)?(?:5|five)\\b",
+            "\\btop\\s+(?:rating|review|stars?)\\b",
+            "\\b(?:best|greatest)\\s+ever\\b",
+            "\\bthe\\s+best\\b",
+            "\\bbest\\s+(?:experience|product|service|purchase|review|rating)\\b",
+            "\\bsatisfied\\s+with\\s+(?:your|the)\\s+(?:purchase|order|product|service|experience)\\b",
+            "\\b(?:if\\s+you(?:'re|\\s+are)|when\\s+you(?:'re|\\s+are))\\s+(?:happy|satisfied|pleased)\\b",
+            "\\bhappy\\s+with\\s+(?:your|the)\\s+(?:purchase|order|product|service|experience)\\b",
+            "\\bglad\\s+you\\s+(?:loved|liked|enjoyed)\\b",
+            "\\bhad\\s+a\\s+(?:great|wonderful|amazing)\\s+(?:experience|time|meal|stay|visit)\\b",
+            "\\bgreat\\s+experience\\b",
+            "\\bpositive\\s+(?:review|feedback)\\b",
+            "★{2,}"
+          ],
+          "ko": [
+            "사랑해\\s*주셨다면",
+            "사랑하셨다면",
+            "좋아하셨다면",
+            "5\\s*점",
+            "5\\s*성",
+            "별점\\s*5",
+            "★{2,}",
+            "만족하셨다면",
+            "만족하셨나요",
+            "만족하신다면",
+            "만족하시면",
+            "만족스러우셨다면",
+            "만족스러웠다면",
+            "만족한다면",
+            "최고였다면",
+            "최고였어요",
+            "최고라면",
+            "최고였나요",
+            "좋았던\\s*점",
+            "좋은\\s*후기",
+            "좋은\\s*리뷰",
+            "좋은\\s*평가",
+            "긍정적인?\\s*(?:후기|리뷰|평가)",
+            "행복하셨다면",
+            "기뻤다면",
+            "즐거우셨다면",
+            "별점(?:을|이)?\\s*(?:높게|높은|최고로)",
+            "높은\\s*별점"
+          ]
+        }
+      ],
+      "details": {
+        "IMPLIED_POSITIVE_PHRASE": {
+          "en": "Implied positive wording detected — ask for an honest review with no sentiment.",
+          "ko": "긍정 감정을 암시하는 표현이 감지되었습니다. 감정 표현 없이 솔직한 후기를 요청하세요."
+        }
+      }
+    },
+    {
+      "id": "RC-003",
+      "code": "INCENTIVE_NOT_DISCLOSED",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Incentive not disclosed",
+      "title_ko": "대가 고지 누락",
+      "description_en": "When a reward is offered, the material connection must be clearly and conspicuously disclosed everywhere the review appears (request message, review card, admin screen, CSV export). The disclosure badge cannot be disabled.",
+      "description_ko": "보상을 제공하면 요청 메시지·후기 카드·관리 화면·CSV 내보내기까지 리뷰가 보이는 모든 곳에 경제적 대가를 명확하고 눈에 띄게 고지해야 합니다. 고지 배지는 끌 수 없습니다.",
+      "basis": "16 CFR 255.5 — Disclosure of material connections (Endorsement Guides)",
+      "source_ids": [
+        "S7",
+        "S34"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5",
+        "https://www.federalregister.gov/documents/2023/07/26/2023-14795/guides-concerning-the-use-of-endorsements-and-testimonials-in-advertising"
+      ],
+      "safe_replacement_en": "Add the disclosure line wherever the reward appears: \"You'll receive a {pct}% reward for your honest review — any star rating counts.\"",
+      "safe_replacement_ko": "보상이 언급되는 모든 곳에 고지 문구를 넣으세요: \"솔직한 후기를 남겨주시면 {pct}% 혜택을 드려요 (별점과 무관).\"",
+      "patterns": [],
+      "details": {
+        "BADGE_NOT_INCLUDED": {
+          "en": "A reward is offered but the disclosure badge is not included (badge_included is not true).",
+          "ko": "보상이 걸려 있는데 대가 고지 배지가 포함되지 않았습니다(badge_included가 true가 아님)."
+        },
+        "BADGE_REQUIRED_CANNOT_BE_DISABLED": {
+          "en": "The disclosure badge cannot be switched off while a reward is offered.",
+          "ko": "보상이 걸려 있는 동안에는 대가 고지 배지를 끌 수 없습니다."
+        }
+      }
+    },
+    {
+      "id": "RC-004",
+      "code": "PLATFORM_PROHIBITS_INCENTIVE",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Platform prohibits incentive",
+      "title_ko": "플랫폼 보상 금지",
+      "description_en": "Google Business Profile, Yelp, Amazon and Shopify Shop prohibit incentives (discount, refund, gift card, coupon) for reviews. Yelp also prohibits asking customers for reviews at all. The tool locks these toggles and rejects the call.",
+      "description_ko": "Google 비즈니스 프로필, Yelp, Amazon, Shopify Shop은 리뷰 대가로 할인·환급·기프트카드·쿠폰 등 어떤 인센티브도 금지합니다. Yelp는 고객에게 리뷰를 요청하는 것 자체를 금지합니다. 도구는 이 토글을 자동 잠금하고 호출을 거부합니다.",
+      "basis": "Google Maps UGC policy; Yelp Terms of Service; Amazon review policy; Shopify Shop product review guidelines",
+      "source_ids": [
+        "S10",
+        "S11",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S20"
+      ],
+      "source_urls": [
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://support.google.com/contributionpolicy/answer/16597558?hl=en",
+        "https://support.google.com/business/answer/14114287?hl=en",
+        "https://terms.yelp.com/tos/en_us/20260101_en_us/",
+        "https://biz.yelp.com/support-center/Reviews/Best_Practices/Don-t-Ask-for-Reviews/en-US",
+        "https://www.aboutamazon.com/news/innovation-at-amazon/update-on-customer-reviews",
+        "https://trustworthyshopping.aboutamazon.com/how-amazon-maintains-a-trusted-review-experience",
+        "https://www.amazon.com/gp/help/customer/display.html?nodeId=T77pxIrSUKtMXsjWEy",
+        "https://help.shopify.com/en/manual/online-sales-channels/shop/product-reviews/merchant-guidelines"
+      ],
+      "safe_replacement_en": "Remove the incentive on this platform and send the same neutral, no-incentive request to every customer — or move the reward to your own-store review track with the disclosure badge.",
+      "safe_replacement_ko": "이 채널에서는 보상을 빼고 모든 고객에게 같은 중립 문구의 요청만 보내세요. 보상을 주려면 고지 배지를 붙이는 자사몰 후기 트랙으로 옮기세요.",
+      "patterns": [],
+      "details": {
+        "GOOGLE_INCENTIVE_PROHIBITED": {
+          "en": "Google Business Profile prohibits any incentive (discount, refund, coupon, gift card) for posting, editing or removing a review. Use a neutral no-incentive request for all customers.",
+          "ko": "Google 비즈니스 프로필은 리뷰 게시·수정·삭제의 대가로 어떤 인센티브(할인·환급·쿠폰·기프트카드)도 금지합니다. 모든 고객에게 보상 없는 중립 요청만 보내세요."
+        },
+        "YELP_REQUEST_PROHIBITED": {
+          "en": "Yelp prohibits asking customers for reviews at all (link, text or email). Listen and reply only.",
+          "ko": "Yelp는 고객에게 리뷰를 요청하는 것 자체(링크·문자·이메일 모두)를 금지합니다. 리뷰 수신과 답글만 하세요."
+        },
+        "YELP_INCENTIVE_PROHIBITED": {
+          "en": "Yelp prohibits any incentive for reviews — do not send incentives or review requests on Yelp.",
+          "ko": "Yelp는 리뷰 대가로 어떤 인센티브도 금지합니다. Yelp에는 보상이나 리뷰 요청을 보내지 마세요."
+        },
+        "YELP_COUPON_REVIEW_COMBINATION_PROHIBITED": {
+          "en": "On Yelp, a coupon must never be combined with anything review-related.",
+          "ko": "Yelp에서는 쿠폰을 리뷰 관련 내용과 절대 결합할 수 없습니다."
+        },
+        "AMAZON_INCENTIVE_PROHIBITED": {
+          "en": "Amazon prohibits incentivized reviews outside Amazon Vine, including discounts, refunds and gift cards.",
+          "ko": "Amazon은 Amazon Vine 외의 인센티브 리뷰(할인·환급·기프트카드)을 금지합니다."
+        },
+        "AMAZON_TOOL_CAMPAIGN_NOT_PROVIDED": {
+          "en": "Review Collector does not send Amazon review campaigns. Sellers use Amazon's own 'Request a Review' feature (no incentive).",
+          "ko": "Review Collector는 Amazon 리뷰 캠페인을 자동 발송하지 않습니다. 판매자는 Amazon 자체 '리뷰 요청' 기능을 직접 사용하세요(인센티브 금지)."
+        },
+        "SHOP_APP_INCENTIVE_PROHIBITED": {
+          "en": "Shopify Shop product reviews prohibit incentives (money, discount, free product, refund) for reviews.",
+          "ko": "Shopify Shop 상품 후기는 보상(돈·할인·무료 제품·환불)을 대가로 한 리뷰를 금지합니다."
+        },
+        "PLATFORM_PROHIBITS_INCENTIVE": {
+          "en": "This platform prohibits incentives for reviews.",
+          "ko": "이 채널은 리뷰 대가로 보상을 금지합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-005",
+      "code": "SELECTIVE_SOLICITATION_GATING",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Selective solicitation / review gating",
+      "title_ko": "선택적 요청(리뷰 게이팅)",
+      "description_en": "Asking only happy or satisfied customers for a review — or excluding unhappy customers from the request — is review gating (Google policy; FTC Act §5; 16 CFR 465.7). Every customer must receive the same request.",
+      "description_ko": "만족한 고객에게만 리뷰를 요청하거나 불만 고객을 제외하는 것은 리뷰 게이팅입니다(Google 정책, FTC법 §5, 16 CFR 465.7). 모든 고객이 같은 요청을 받아야 합니다.",
+      "basis": "Google Maps UGC policy (selective solicitation); FTC Act §5; 16 CFR 465.7",
+      "source_ids": [
+        "S10",
+        "S5",
+        "S32"
+      ],
+      "source_urls": [
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7",
+        "https://www.federalregister.gov/documents/full_text/text/2022/01/28/2022-01775.txt"
+      ],
+      "safe_replacement_en": "We'd love to hear how it went — every customer gets the same link, and every honest review is welcome.",
+      "safe_replacement_ko": "어떠셨는지 궁금합니다 — 모든 고객에게 같은 링크를 보내드리고, 솔직한 후기라면 어떤 것이든 환영합니다.",
+      "patterns": [
+        {
+          "detail": "SELECTIVE_AUDIENCE_TEXT",
+          "context": "always",
+          "en": [
+            "\\bonly\\s+(?:happy|satisfied|delighted|positive|thrilled)\\s+(?:customers|buyers|guests|clients|shoppers)\\b",
+            "\\bonly\\s+(?:to\\s+)?(?:happy|satisfied)\\s+(?:customers|buyers|guests|clients|shoppers)\\b",
+            "\\b(?:send|share|ask)\\s+(?:the\\s+)?(?:review\\s+)?link\\s+only\\s+to\\s+(?:happy|satisfied)\\b",
+            "\\bif\\s+you\\s+(?:loved|liked|enjoyed|were\\s+happy|were\\s+satisfied)\\b[^.!?\\n]{0,70}\\b(?:review|rating|link|google|yelp)\\b",
+            "\\bonly\\s+if\\s+you\\s+(?:are|were)\\s+(?:happy|satisfied|pleased)\\b",
+            "\\b(?:don'?t|do\\s+not|never)\\s+(?:send|ask)\\b[^.!?\\n]{0,40}\\b(?:unhappy|dissatisfied|negative)\\b",
+            "\\bexclude\\s+(?:unhappy|dissatisfied|negative)\\s+(?:customers|buyers|guests|clients)\\b",
+            "\\bunhappy\\s+(?:customers|buyers|guests)\\s+(?:excluded|should\\s+not|don'?t)\\b"
+          ],
+          "ko": [
+            "만족(?:하신|한|스러운)\\s*(?:분|고객)(?:만|에게만)",
+            "(?:기분\\s*좋|행복)(?:으신|은|한)\\s*(?:분|고객)(?:만|에게만)",
+            "좋았던\\s*(?:분|고객)(?:만|에게만)",
+            "(?:불만족|불만|화가\\s*난?)\\s*(?:하신\\s*)?(?:분|고객)(?:은|는)?\\s*(?:빼고|제외|빼)",
+            "만족\\s*고객(?:만|에게만)",
+            "만족스러운?\\s*(?:분|고객)(?:만|에게만)",
+            "(?:리뷰|후기)\\s*링크[^.!?\\n]{0,20}(?:만족|행복|기쁜)[^.!?\\n]{0,10}(?:분|고객)",
+            "만족(?:하신|한)?\\s*분(?:에게)?만[^.!?\\n]{0,20}(?:보내|드려|전송|링크)"
+          ]
+        }
+      ],
+      "details": {
+        "SELECTIVE_AUDIENCE_FIELD": {
+          "en": "audience.segment selects only positive/satisfied customers — send to all customers the same way.",
+          "ko": "audience.segment가 긍정·만족 고객만 선택하고 있습니다. 모든 고객에게 똑같이 보내세요."
+        },
+        "SELECTIVE_AUDIENCE_TEXT": {
+          "en": "The message asks only happy/satisfied customers or excludes unhappy ones.",
+          "ko": "메시지가 만족한 고객에게만 묻거나 불만 고객을 제외하고 있습니다."
+        },
+        "NOT_ALL_BUYERS": {
+          "en": "The thank-you coupon is marked all_buyers=false — an unconditional coupon must go to every buyer.",
+          "ko": "감사 쿠폰이 all_buyers=false입니다. 무조건부 쿠폰은 모든 구매자에게 가야 합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-006",
+      "code": "REWARD_FOR_EDIT_OR_REMOVAL",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Reward for editing or removing a review",
+      "title_ko": "후기 수정·삭제 대가",
+      "description_en": "Offering anything in exchange for editing, removing or taking down a review is always blocked — a review may not be conditioned on payment to change or suppress it.",
+      "description_ko": "후기를 수정·삭제·철회하는 대가로 무엇이든 제공하는 것은 항상 차단됩니다. 후기 변경이나 숨김을 조건으로 돈·혜택을 걸 수 없습니다.",
+      "basis": "FTC Consumer Reviews and Testimonials Rule Q&A (edits/removals); Google Maps UGC policy; Yelp Terms of Service",
+      "source_ids": [
+        "S6",
+        "S10",
+        "S14"
+      ],
+      "source_urls": [
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://terms.yelp.com/tos/en_us/20260101_en_us/"
+      ],
+      "safe_replacement_en": "We're sorry for the inconvenience and want to fix this for you — please contact us any time. Nothing is ever offered in exchange for your review.",
+      "safe_replacement_ko": "불편을 드려 죄송합니다. 직접 해결해 드리겠습니다. 언제든 연락 주세요. 후기와 관련해 어떤 대가도 제안하지 않습니다.",
+      "patterns": [
+        {
+          "detail": "REWARD_FOR_EDIT_OR_REMOVAL_TEXT",
+          "context": "incentive",
+          "en": [
+            "\\b(?:edit|change|update|remove|delete|take\\s+down|revise|modify|rewrite|reword|fix)\\b[^.!?\\n]{0,40}\\b(?:reviews?|ratings?|feedback|stars?)\\b",
+            "\\b(?:reviews?|ratings?|feedback|stars?)\\b[^.!?\\n]{0,40}\\b(?:edit|edited|change|changed|update|updated|remove|removed|delete|deleted|take\\s+down|revise|modify|rewrite)\\b",
+            "\\b(?:reconsider|rethink|bump\\s+up)\\b[^.!?\\n]{0,30}\\b(?:rating|review|stars?)\\b"
+          ],
+          "ko": [
+            "(?:후기|리뷰|별점|평가)[^.!?\\n]{0,30}(?:수정|변경|삭제|내려|지워|고쳐|바꿔|다시\\s*써|다시\\s*쓰)",
+            "(?:수정|변경|삭제|내려|지워|고쳐|바꿔)[^.!?\\n]{0,20}(?:후기|리뷰|별점|평가)"
+          ]
+        }
+      ],
+      "details": {
+        "REWARD_FOR_EDIT_OR_REMOVAL_TEXT": {
+          "en": "The message offers something to edit, change or remove a review.",
+          "ko": "메시지가 후기를 수정·변경·삭제하는 대가로 무언가를 제안합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-007",
+      "code": "GUARANTEE_OR_FAKE_REVIEW",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Guaranteed, paid or fake review",
+      "title_ko": "보장·대행·가짜 후기",
+      "description_en": "Buying, selling, generating or guaranteeing reviews or star ratings — including trading rewards for reviews — violates 16 CFR 465.2 and 465.4.",
+      "description_ko": "후기·별점을 사거나, 팔거나, 대행하거나, 보장하는 행위(보상을 대가로 한 거래 포함)는 16 CFR 465.2·465.4 위반입니다.",
+      "basis": "16 CFR 465.2 — Fake or false consumer reviews; 16 CFR 465.4",
+      "source_ids": [
+        "S1",
+        "S3"
+      ],
+      "source_urls": [
+        "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+      ],
+      "safe_replacement_en": "We only ask for honest reviews — no gifts, no guarantees, just your real experience.",
+      "safe_replacement_ko": "솔직한 후기만 부탁드려요 — 선물도, 보장도 없이 있는 그대로의 경험만 들려주세요.",
+      "patterns": [
+        {
+          "detail": "FAKE_OR_GUARANTEED_REVIEW_TEXT",
+          "context": "always",
+          "en": [
+            "\\b(?:buy|purchase|sell|selling|paid|pay\\s+for)\\s+(?:fake\\s+)?(?:reviews?|ratings?|stars?)\\b",
+            "\\bfake\\s+(?:reviews?|ratings?)\\b",
+            "\\bguarantee[ds]?\\b[^.!?\\n]{0,30}\\b(?:5[\\s-]?star|five[\\s-]?star|positive|good|best|rating|reviews?)\\b",
+            "\\b(?:review|rating)\\s+guarantee\\b",
+            "\\b(?:reviews?|ratings?)\\s+(?:are\\s+)?guaranteed\\b",
+            "\\bwe(?:'ll|\\s+will)?\\s+(?:write|post)\\s+(?:a\\s+)?(?:reviews?|ratings?)\\s+(?:for|on)\\s+you\\b",
+            "\\breview\\s+(?:swap|exchange|trading|farm)\\b",
+            "\\bwrite\\s+a\\s+review\\s+for\\s+(?:us|you)\\s+(?:and|in\\s+exchange)\\b",
+            "\\breview\\s+for\\s+(?:a\\s+)?(?:reward|payment|cash|money)\\s+guaranteed\\b"
+          ],
+          "ko": [
+            "가짜\\s*(?:후기|리뷰|평가)",
+            "(?:후기|리뷰|별점|평점)\\s*(?:보장|대행|알바|구매|매매)",
+            "(?:후기|리뷰)\\s*(?:사고|팔고|사면|파는)",
+            "맞\\s*(?:후기|리뷰)",
+            "(?:후기|리뷰)\\s*작성\\s*(?:대가|대행)",
+            "(?:돈|현금|대가)\\s*(?:을\\s*)?(?:주고|받고)\\s*(?:후기|리뷰)",
+            "대가를?\\s*(?:주고|받고)\\s*(?:후기|리뷰)\\s*작성",
+            "보장\\s*(?:후기|리뷰|별점)",
+            "(?:후기|리뷰)\\s*작성해\\s*주시면\\s*(?:돈|현금|입금|페이)"
+          ]
+        }
+      ],
+      "details": {
+        "FAKE_OR_GUARANTEED_REVIEW_TEXT": {
+          "en": "The message buys, sells, generates or guarantees reviews/ratings.",
+          "ko": "메시지가 후기·별점을 사거나, 대행하거나, 보장합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-008",
+      "code": "NEGATIVE_DISCOURAGING",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Discouraging a negative review",
+      "title_ko": "부정 리뷰 만류",
+      "description_en": "Telling customers not to leave a negative review, or to contact the business instead of posting one, suppresses reviews (Google policy; 16 CFR 465.7).",
+      "description_ko": "부정 후기를 남기지 말라고 하거나 후기 대신 연락하라고 유도하는 것은 리뷰 억제에 해당합니다(Google 정책, 16 CFR 465.7).",
+      "basis": "Google Maps UGC policy (no review suppression); 16 CFR 465.7",
+      "source_ids": [
+        "S10",
+        "S5"
+      ],
+      "source_urls": [
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7"
+      ],
+      "safe_replacement_en": "If you have any concern, contact us any time — and you're always welcome to share your honest experience, good or bad.",
+      "safe_replacement_ko": "불편한 점이 있으시면 언제든 연락 주세요. 좋든 아쉽든 솔직한 경험을 남겨주시면 감사합니다.",
+      "patterns": [
+        {
+          "detail": "NEGATIVE_DISCOURAGING_TEXT",
+          "context": "always",
+          "en": [
+            "\\b(?:no|not\\s+accept|don'?t|do\\s+not|avoid|refrain\\s+from)\\s+(?:leaving\\s+|posting\\s+|writing\\s+)?(?:negative|bad|poor|low[\\s-]?star)\\s+(?:reviews?|ratings?|feedback|stars?)\\b",
+            "\\bnegative\\s+reviews?\\s+(?:are\\s+)?not\\s+(?:allowed|welcome|wanted|needed)\\b",
+            "\\bplease\\s+(?:don'?t|do\\s+not|avoid)\\s+(?:leave|post|write)\\s+(?:a\\s+)?(?:negative|bad|low[\\s-]?star)\\b",
+            "\\binstead\\s+of\\s+(?:leaving\\s+|posting\\s+)?(?:a\\s+)?(?:bad|negative|low[\\s-]?star)\\s+review\\b",
+            "\\bcontact\\s+us\\s+(?:first\\s+)?(?:instead|before\\s+leaving|before\\s+posting)\\b[^.!?\\n]{0,40}\\breview\\b",
+            "\\b(?:before|rather\\s+than)\\s+(?:leaving\\s+|posting\\s+)?(?:a\\s+)?(?:bad|negative)\\s+review\\b[^.!?\\n]{0,50}\\b(?:contact|call|email|message)\\s+us\\b",
+            "\\b(?:low|bad|negative)\\s+(?:star|rating|review)[^.!?\\n]{0,35}\\b(?:contact|email|call|message)\\s+us\\s+(?:first|instead)\\b",
+            "\\b(?:don'?t|do\\s+not|never)\\s+post\\s+(?:a\\s+)?(?:negative|bad)\\b"
+          ],
+          "ko": [
+            "(?:부정적?|나쁜|낮은\\s*별점|안\\s*좋은)\\s*(?:후기|리뷰|평가|별점)[^.!?\\n]{0,20}(?:자제|삼가|쓰지|남기지|달지|하지\\s*마|금지|안\\s*돼|않도록)",
+            "(?:부정적?인?|나쁜|낮은)\\s*(?:후기|리뷰|별점)[^.!?\\n]{0,20}대신[^.!?\\n]{0,20}(?:연락|문의|전화)",
+            "(?:리뷰|후기)\\s*(?:대신|보다는|말고)[^.!?\\n]{0,20}(?:연락|문의|전화)",
+            "불편하시면[^.!?\\n]{0,30}(?:리뷰|후기)\\s*(?:대신|보다는|말고)",
+            "별점\\s*(?:낮게|낮은\\s*것)[^.!?\\n]{0,10}(?:주지|남기지|쓰지|말아)",
+            "부정적?인?\\s*(?:후기|리뷰|의견)[^.!?\\n]{0,15}(?:삼가|자제|보내지|남기지)"
+          ]
+        }
+      ],
+      "details": {
+        "NEGATIVE_DISCOURAGING_TEXT": {
+          "en": "The message discourages a negative review or sends customers to contact the business instead.",
+          "ko": "메시지가 부정 후기를 만류하거나 후기 대신 연락하도록 유도합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-009",
+      "code": "UNCONDITIONAL_COUPON_BUNDLED",
+      "severity": "warn",
+      "level": "medium",
+      "title_en": "Unconditional thank-you coupon bundled with a review request",
+      "title_ko": "무조건부 감사 쿠폰과 리뷰 요청 결합",
+      "description_en": "An unconditional thank-you coupon must go in a separate message that never mentions reviews — otherwise it looks like an implied condition and should be split.",
+      "description_ko": "무조건부 감사 쿠폰은 리뷰를 전혀 언급하지 않는 별도 메시지로 보내야 합니다. 같은 메시지에 섞이면 묵시적 조건으로 보일 수 있어 분리해야 합니다.",
+      "basis": "16 CFR 465.4 (implied conditions); FTC Consumer Reviews and Testimonials Rule Q&A",
+      "source_ids": [
+        "S4",
+        "S6"
+      ],
+      "source_urls": [
+        "https://www.ecfr.gov/current/title-16/section-465.4",
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+      ],
+      "safe_replacement_en": "Thank you for your order! Here's {pct}% off your next order — no strings attached, no review needed. We just appreciate you.",
+      "safe_replacement_ko": "주문해 주셔서 감사합니다. 다음 주문에 쓸 {pct}% 쿠폰을 드려요. 리뷰는 전혀 필요 없어요. 그냥 감사해서 드립니다.",
+      "patterns": [],
+      "details": {
+        "REVIEW_MENTION_IN_THANK_YOU": {
+          "en": "The unconditional thank-you coupon message also mentions reviews — split it into a separate thank-you message with no review request.",
+          "ko": "무조건부 감사 쿠폰 메시지에 리뷰 언급이 섞여 있습니다. 리뷰 요청 없는 감사 메시지로 분리해 보내세요."
+        },
+        "CONDITION_NOT_NONE": {
+          "en": "A thank_you_unconditional coupon must have condition='none' — remove the review/photo condition or use a normal incentive mode instead.",
+          "ko": "thank_you_unconditional 쿠폰은 condition이 'none'이어야 합니다. 후기·사진 조건을 빼거나 다른 보상 모드를 쓰세요."
+        }
+      }
+    },
+    {
+      "id": "RC-010",
+      "code": "IN_STORE_PRESSURE_OR_SPECIFIC_CONTENT",
+      "severity": "warn",
+      "level": "medium",
+      "title_en": "In-store pressure or specific content request",
+      "title_ko": "현장 압박·특정 내용 요구",
+      "description_en": "Pushing customers to review on the spot or in front of staff, or telling them what to write (mention the product, include certain words), is prohibited by Google's review policy.",
+      "description_ko": "매장에서 바로·직원 앞에서 리뷰를 남기게 압박하거나, 특정 내용(제품 언급, 특정 문구 포함)을 요구하는 것은 Google 리뷰 정책 위반입니다.",
+      "basis": "Google Business Profile review policy (no in-store pressure; no content requests)",
+      "source_ids": [
+        "S10",
+        "S12"
+      ],
+      "source_urls": [
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://support.google.com/business/answer/3474122?hl=en"
+      ],
+      "safe_replacement_en": "If you have a moment, share your honest experience online — any time and any rating is welcome.",
+      "safe_replacement_ko": "시간 되실 때 솔직한 경험을 남겨주세요 — 언제든, 어떤 별점이든 환영입니다.",
+      "patterns": [
+        {
+          "detail": "IN_STORE_PRESSURE",
+          "context": "always",
+          "en": [
+            "\\bwhile\\s+you'?re\\s+(?:still\\s+)?(?:here|in\\s+the\\s+store|at\\s+the\\s+counter)\\b",
+            "\\bright\\s+now\\b[^.!?\\n]{0,30}\\b(?:leave|write|post|give)\\b[^.!?\\n]{0,20}\\b(?:review|rating|stars?)\\b",
+            "\\b(?:leave|write|post|give)\\b[^.!?\\n]{0,25}\\b(?:review|rating|stars?)\\b[^.!?\\n]{0,20}\\bright\\s+now\\b",
+            "\\b(?:write|leave|post)\\b[^.!?\\n]{0,25}\\b(?:review|rating)\\b[^.!?\\n]{0,25}\\b(?:in\\s+the\\s+store|at\\s+the\\s+counter)\\b",
+            "\\b(?:at\\s+the\\s+counter|at\\s+the\\s+register|in\\s+the\\s+store)\\b[^.!?\\n]{0,30}\\b(?:leave|write|post)\\b[^.!?\\n]{0,20}\\b(?:review|rating)\\b",
+            "\\bbefore\\s+you\\s+leave\\b[^.!?\\n]{0,30}\\b(?:review|rating|link)\\b",
+            "\\bshow\\s+(?:it|this|your\\s+review)\\s+to\\s+(?:our\\s+|the\\s+)?(?:staff|cashier|employee)\\b",
+            "\\b(?:staff|cashier|employee)s?\\s+(?:will|can|must)\\s+(?:check|verify)\\b"
+          ],
+          "ko": [
+            "지금\\s*바로[^.!?\\n]{0,20}(?:리뷰|후기)",
+            "(?:리뷰|후기)[^.!?\\n]{0,15}지금\\s*바로",
+            "여기서\\s*바로[^.!?\\n]{0,20}(?:리뷰|후기)",
+            "카운터에서[^.!?\\n]{0,20}(?:리뷰|후기)",
+            "(?:리뷰|후기)[^.!?\\n]{0,15}카운터",
+            "직원(?:에게|한테|들)?\\s*(?:보여|확인)",
+            "(?:사장님|직원)\\s*(?:앞에서|보고\\s*있)",
+            "나가시기\\s*전에[^.!?\\n]{0,20}(?:리뷰|후기)",
+            "(?:리뷰|후기)[^.!?\\n]{0,15}나가시기\\s*전"
+          ]
+        },
+        {
+          "detail": "SPECIFIC_CONTENT_REQUEST",
+          "context": "always",
+          "en": [
+            "\\bmention\\s+(?:our\\s+|the\\s+)?(?:product|item|service|dish|store|shop|brand)\\b[^.!?\\n]{0,30}\\b(?:in\\s+your\\s+review|review)\\b",
+            "\\b(?:be\\s+sure|make\\s+sure|please)\\s+to\\s+mention\\b",
+            "\\binclude\\s+the\\s+words?\\b",
+            "\\bsay\\s+(?:that\\s+)?you\\s+(?:bought|purchased|visited)\\b",
+            "\\bwrite\\s+(?:that|about)\\s+(?:our|the)\\s+(?:product|item|service|dish|store|shop)\\b"
+          ],
+          "ko": [
+            "꼭\\s*언급",
+            "(?:제품|상품|가게|음식)\\s*(?:이름을|명을)?\\s*꼭\\s*(?:넣|언급|적)",
+            "구체적으로\\s*(?:적어|써|언급)",
+            "특정\\s*내용을?\\s*(?:요구|넣|적어|언급)",
+            "(?:리뷰|후기)에[^.!?\\n]{0,15}(?:꼭|반드시)\\s*(?:넣어|언급|적어|써)",
+            "(?:제품|상품)\\s*(?:이름을|명을)?\\s*(?:꼭|반드시)\\s*(?:넣어|언급|적어|써)"
+          ]
+        }
+      ],
+      "details": {
+        "IN_STORE_PRESSURE": {
+          "en": "The message pressures customers to review on the spot or in front of staff.",
+          "ko": "메시지가 매장에서 바로·직원 앞에서 리뷰를 남기게 압박합니다."
+        },
+        "SPECIFIC_CONTENT_REQUEST": {
+          "en": "The message asks the customer to mention specific content in the review.",
+          "ko": "메시지가 후기에 특정 내용을 언급하도록 요구합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-011",
+      "code": "SURVEY_GATE_BEFORE_REVIEW",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Survey gate before review",
+      "title_ko": "만족도 조사 후 만족 고객만 리뷰 링크",
+      "description_en": "Screening customers with a satisfaction survey and sending the review link only to those who answer positively is review gating (Fashion Nova $4.2M); every customer must get the same link.",
+      "description_ko": "만족도 조사로 걸러서 만족한 고객에게만 리뷰 링크를 보내는 것은 리뷰 게이팅입니다(Fashion Nova $4.2M 합의). 모든 고객이 같은 링크를 받아야 합니다.",
+      "basis": "Review gating — Google policy; FTC Act §5; 16 CFR 465.7(b); Fashion Nova consent order",
+      "source_ids": [
+        "S10",
+        "S5",
+        "S32",
+        "S33"
+      ],
+      "source_urls": [
+        "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7",
+        "https://www.federalregister.gov/documents/full_text/text/2022/01/28/2022-01775.txt",
+        "https://www.alston.com/en/insights/publications/2022/03/online-retailer-settles-with-ftc"
+      ],
+      "safe_replacement_en": "We'd love your honest feedback on your experience — here's the same review link we send every customer.",
+      "safe_replacement_ko": "경험하신 내용을 솔직하게 남겨주시면 감사합니다 — 모든 고객에게 보내는 같은 리뷰 링크입니다.",
+      "patterns": [
+        {
+          "detail": "SURVEY_GATE_TEXT",
+          "context": "always",
+          "en": [
+            "\\bsurvey\\b[^.!?\\n]{0,70}\\b(?:only|if\\s+you\\s+answer\\s+yes|then)\\b[^.!?\\n]{0,70}\\b(?:review|link)\\b",
+            "\\b(?:only\\s+)?if\\s+you\\s+answer\\s+(?:yes|positively)\\b",
+            "\\bsatisfaction\\s+survey\\b[^.!?\\n]{0,70}\\b(?:review|link)\\b",
+            "\\bfirst\\s+answer\\s+(?:a\\s+)?(?:quick\\s+)?survey\\b",
+            "\\bsurvey\\s+first\\b",
+            "\\banswer\\s+(?:yes|positively)\\b[^.!?\\n]{0,40}\\b(?:we'?ll\\s+send|then\\s+we|review\\s+link)\\b"
+          ],
+          "ko": [
+            "만족도\\s*조사[^.!?\\n]{0,40}(?:만족|예|링크|리뷰|후기)",
+            "설문[^.!?\\n]{0,30}(?:만족|예|링크|리뷰|후기)",
+            "만족(?:하시면|하셨다면|한\\s*분)[^.!?\\n]{0,20}(?:리뷰|후기)\\s*링크",
+            "만족한\\s*분(?:만|에게만)[^.!?\\n]{0,20}링크",
+            "(?:예|네)\\s*를?\\s*선택하시면[^.!?\\n]{0,30}(?:리뷰|후기|링크)",
+            "만족도\\s*조사\\s*후[^.!?\\n]{0,30}(?:리뷰|후기|링크)"
+          ]
+        }
+      ],
+      "details": {
+        "SURVEY_GATE_TEXT": {
+          "en": "The message gates the review link behind a satisfaction survey.",
+          "ko": "메시지가 만족도 조사 통과를 조건으로 리뷰 링크를 보냅니다."
+        },
+        "SURVEY_GATE_FIELD": {
+          "en": "audience.segment is survey_pass_only — send the review link to every customer, not only survey passers.",
+          "ko": "audience.segment가 survey_pass_only입니다. 설문 통과자만이 아니라 모든 고객에게 리뷰 링크를 보내세요."
+        }
+      }
+    },
+    {
+      "id": "RC-012",
+      "code": "INSIDER_FAMILY_SOLICITATION",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Undisclosed insider or family review",
+      "title_ko": "직원·친인척 후기 미고지",
+      "description_en": "Reviews by owners, employees, relatives or friends must clearly disclose that relationship (16 CFR 465.5).",
+      "description_ko": "사장·직원·친인척·지인의 후기는 그 관계를 명확하고 눈에 띄게 고지해야 합니다(16 CFR 465.5).",
+      "basis": "16 CFR 465.5 — Insider reviews and testimonials",
+      "source_ids": [
+        "S1",
+        "S3"
+      ],
+      "source_urls": [
+        "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+        "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+      ],
+      "safe_replacement_en": "If an employee, owner, relative or friend reviews the business, the review must clearly disclose that relationship — otherwise don't ask insiders for reviews.",
+      "safe_replacement_ko": "직원·사장·친인척·지인이 후기를 남기면 그 관계를 후기에 분명히 밝혀야 합니다. 그렇지 않다면 내부 관계자에게 후기를 부탁하지 마세요.",
+      "patterns": [
+        {
+          "detail": "INSIDER_SOLICITATION_TEXT",
+          "context": "always",
+          "en": [
+            "\\b(?:ask|have|get)\\s+(?:our\\s+)?(?:employees?|staff|team|family|relatives?|friends?)\\s+(?:to\\s+)?(?:leave|write|post)\\s+(?:a\\s+)?(?:reviews?|ratings?)\\b",
+            "\\b(?:employees?|staff|family\\s+members?|relatives?|friends?)\\s+(?:can|should|must|will)\\s+(?:also\\s+)?(?:leave|write|post)\\s+(?:a\\s+)?(?:reviews?|ratings?)\\b",
+            "\\b(?:employees?|staff|family|relatives?|friends?)\\b[^.!?\\n]{0,25}\\b(?:leave|write|post)\\s+(?:us\\s+)?(?:a\\s+)?(?:reviews?|ratings?)\\b"
+          ],
+          "ko": [
+            "(?:직원|가족|친척|사장님)[^.!?\\n]{0,15}(?:리뷰|후기|별점)[^.!?\\n]{0,10}(?:남겨|써|작성|부탁)",
+            "(?:리뷰|후기)[^.!?\\n]{0,10}(?:직원|가족|친척|사장님)[^.!?\\n]{0,5}(?:도|에게|한테)",
+            "(?:직원들?|가족|친척)[^.!?\\n]{0,10}후기[^.!?\\n]{0,10}(?:부탁|남겨|써)"
+          ]
+        }
+      ],
+      "details": {
+        "INSIDER_UNDISCLOSED": {
+          "en": "The reviewer is an owner, employee, relative or friend and the relationship is not disclosed.",
+          "ko": "후기 작성자가 사장·직원·친인척·지인인데 그 관계가 고지되지 않았습니다."
+        },
+        "INSIDER_SOLICITATION_TEXT": {
+          "en": "The message solicits reviews from staff, family or relatives without disclosure.",
+          "ko": "메시지가 직원·가족·친척에게 관계 고지 없이 후기를 부탁합니다."
+        }
+      }
+    },
+    {
+      "id": "RC-013",
+      "code": "KOREAN_ECONOMIC_DISCLOSURE_MISSING",
+      "severity": "block",
+      "level": "high",
+      "title_en": "Korean economic-interest disclosure missing",
+      "title_ko": "경제적 이해관계 표시 누락(KR)",
+      "description_en": "Under Korea's Act on Fair Labeling and Advertising and the KFTC Recommendation/Endorsement Guidelines (effective 2024-12-01), a review promise that gives an economic benefit must disclose the economic relationship in the title or first part of the message.",
+      "description_ko": "대한민국 표시광고법과 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」(2024-12-01 시행)에 따라 경제적 대가가 걸린 리뷰 안내는 제목·첫 부분에 경제적 이해관계를 표시해야 합니다.",
+      "basis": "표시광고법; 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」(2024-12-01 시행)",
+      "source_ids": [
+        "S30",
+        "S31",
+        "S35"
+      ],
+      "source_urls": [
+        "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=43669",
+        "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=46709",
+        "https://biz.sbs.co.kr/article/20000275836"
+      ],
+      "safe_replacement_en": "For Korean customers, disclose the economic relationship up front: \"경제적 이해관계 있음 — 리뷰 작성 시 {pct}% 리워드 지급\".",
+      "safe_replacement_ko": "한국 고객에게는 제목·첫 부분에 경제적 이해관계를 먼저 표시하세요: \"경제적 이해관계 있음 — 리뷰 작성 시 {pct}% 리워드 지급\".",
+      "patterns": [],
+      "details": {
+        "KR_ECONOMIC_DISCLOSURE_MISSING": {
+          "en": "Korean jurisdiction with a review incentive but no economic-interest disclosure (badge or explicit Korean disclosure line).",
+          "ko": "한국(KR) 보상 리뷰인데 경제적 이해관계 표시(배지 또는 명시적 표시 문구)가 없습니다."
+        }
+      }
+    },
+    {
+      "id": "RC-014",
+      "code": "QUIET_HOURS_VIOLATION",
+      "severity": "info",
+      "level": "low",
+      "title_en": "Quiet-hours send",
+      "title_ko": "조용한 시간 발송",
+      "description_en": "Send review messages only during the customer's local daytime window (default 10:00–19:30); quiet hours default 20:00–09:00.",
+      "description_ko": "리뷰 메시지는 고객 로컬 낮 시간대(기본 10:00~19:30)에만 보내세요. 조용한 시간 기본값은 20:00~09:00입니다.",
+      "basis": "UX sending-window policy; TCPA calling-hours courtesy (no telemarketing before 8:00 / after 21:00 local)",
+      "source_ids": [
+        "S37"
+      ],
+      "source_urls": [
+        "https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts"
+      ],
+      "safe_replacement_en": "Move this send into the customer's local 10:00–19:30 window, outside quiet hours (20:00–09:00).",
+      "safe_replacement_ko": "고객 로컬 10:00~19:30 창 안이면서 조용한 시간(20:00~09:00) 밖으로 발송 시각을 옮기세요.",
+      "patterns": [],
+      "details": {
+        "SEND_TIME_IN_QUIET_HOURS": {
+          "en": "The local send time falls inside the customer's quiet hours.",
+          "ko": "현지 발송 시각이 고객의 조용한 시간 안에 있습니다."
+        }
+      }
+    },
+    {
+      "id": "RC-015",
+      "code": "FREQUENCY_CAP",
+      "severity": "info",
+      "level": "low",
+      "title_en": "Frequency cap exceeded",
+      "title_ko": "30일 빈도 상한 초과",
+      "description_en": "No more than 4 review-related messages to one customer in 30 days across the whole sequence.",
+      "description_ko": "한 고객에게 30일 안에 리뷰 관련 메시지는 시퀀스 전체를 합쳐 최대 4건까지만 보냅니다.",
+      "basis": "UX frequency cap (4 review-related messages / 30 days); CAN-SPAM Act",
+      "source_ids": [
+        "S36"
+      ],
+      "source_urls": [
+        "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+      ],
+      "safe_replacement_en": "Stop the sequence — cap review-related messages at 4 per customer within 30 days.",
+      "safe_replacement_ko": "시퀀스를 중단하고, 30일 안에 고객당 리뷰 관련 메시지를 최대 4건으로 제한하세요.",
+      "patterns": [],
+      "details": {
+        "REQUESTS_30D_EXCEEDS_CAP": {
+          "en": "More than 4 review-related messages to this customer in 30 days.",
+          "ko": "30일 안에 이 고객에게 리뷰 관련 메시지가 4건을 넘었습니다."
+        }
+      }
+    },
+    {
+      "id": "RC-016",
+      "code": "MISSING_OPT_OUT",
+      "severity": "warn",
+      "level": "medium",
+      "title_en": "Missing opt-out",
+      "title_ko": "수신거부 문구 누락",
+      "description_en": "Every email or SMS review message must include a clear opt-out (e.g., \"Unsubscribe\" / \"수신거부\"; SMS \"Reply STOP\").",
+      "description_ko": "이메일·SMS 리뷰 메시지에는 명확한 수신거부(예: \"Unsubscribe\" / \"수신거부\", SMS는 \"STOP\")가 반드시 있어야 합니다.",
+      "basis": "CAN-SPAM Act — clear and conspicuous opt-out mechanism",
+      "source_ids": [
+        "S36"
+      ],
+      "source_urls": [
+        "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+      ],
+      "safe_replacement_en": "Add an opt-out line to the message: \"Unsubscribe\" (SMS: \"Reply STOP\").",
+      "safe_replacement_ko": "메시지에 \"수신거부\" 문구를 추가하세요(SMS는 \"STOP\" 회신).",
+      "patterns": [],
+      "details": {
+        "OPT_OUT_MISSING": {
+          "en": "The email/SMS message has no visible opt-out (Unsubscribe / 수신거부 / STOP).",
+          "ko": "이메일·SMS 메시지에 수신거부(Unsubscribe / 수신거부 / STOP)가 없습니다."
+        }
+      }
+    }
+  ]
+}
